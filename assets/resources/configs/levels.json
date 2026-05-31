@@ -1,0 +1,10 @@
+[
+  {"id": 1, "word": "SUN", "translation": "太阳", "image": "textures/words/sun", "audio": "audio/words/sun"},
+  {"id": 2, "word": "DUCK", "translation": "鸭子", "image": "textures/words/duck", "audio": "audio/words/duck"},
+  {"id": 3, "word": "CAT", "translation": "猫咪", "image": "textures/words/cat", "audio": "audio/words/cat"},
+  {"id": 4, "word": "DOG", "translation": "小狗", "image": "textures/words/dog", "audio": "audio/words/dog"},
+  {"id": 5, "word": "LION", "translation": "狮子", "image": "textures/words/lion", "audio": "audio/words/lion"},
+  {"id": 6, "word": "APPLE", "translation": "苹果", "image": "textures/words/apple", "audio": "audio/words/apple"},
+  {"id": 7, "word": "PEAR", "translation": "梨子", "image": "textures/words/pear", "audio": "audio/words/pear"},
+  {"id": 8, "word": "BANANA", "translation": "香蕉", "image": "textures/words/banana", "audio": "audio/words/banana"}
+]
