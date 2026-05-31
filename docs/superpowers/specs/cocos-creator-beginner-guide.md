@@ -67,7 +67,7 @@
    - 再次点击 **添加组件**，输入 `Button` 并回车，添加按钮组件。将 Button 组件的 **Transition** 属性从 `COLOR` 改为 `SCALE`（这会让卡片被点击时产生缩小的弹性反馈，非常生动）。
    - 再次点击 **添加组件**，在搜索栏中输入你的自定义脚本名称 `LetterCard` 并回车挂载。
 3. 在层级管理器中，右键点击 `LetterCard` 节点，选择 **创建 -> 2D 对象 -> 文本 (Label)**，重命名这个子节点为 `TextLabel`。
-   - 点击 `TextLabel`，在右侧 Inspector 中，把 **String** 属性改为 `A`，**Font Size (字号)** 改为 `48`，**Font Color (颜色)** 设为白色，确保字母清晰。
+   - 点击 `TextLabel`，在右侧 Inspector 中，把 **String** 属性改为 `A`，**Font Size (字号)** 改为 `48`，**Font Color (颜色)** 设为白色 **(Hex: #FFFFFF)**，确保字母清晰。
 4. **绑定脚本与制作模板**：
    - 重新点击父节点 `LetterCard`。
    - 看向右侧 `LetterCard` 脚本组件中的 `Letter Label` 槽位（此时显示为 `None`）。
@@ -81,7 +81,7 @@
    - **`cc.Sprite`**：将从 Stitch 设计下载的圆角虚线背景图 `assets/resources/textures/slot_dashed` 拖入 **Sprite Frame** 槽位中。在 **UITransform** 组件中将 Content Size（宽高）设为 `80 x 90`。
    - **`cc.Button`**：添加按钮组件，用于点击撤回。
    - 挂载自定义脚本 `SpellSlot`。
-3. 给 `SpellSlot` 节点新建一个 **Label** 子节点，命名为 `TextLabel`，字号设为 `48`，颜色设为深灰色，String 填空或写 `_`。
+3. 给 `SpellSlot` 节点新建一个 **Label** 子节点，命名为 `TextLabel`，字号设为 `48`，颜色设为深灰色 **(Hex: #3D3D3D)**，String 填空或写 `_`。
 4. 点击父节点 `SpellSlot`，将子节点 `TextLabel` 拖拽关联到 `SpellSlot` 脚本组件的 `Letter Label` 槽位中。
 5. 将 `SpellSlot` 节点从层级管理器中拖拽到 `assets/prefabs/` 文件夹下生成 Prefab，然后删除场景中的 `SpellSlot`。
 
@@ -103,9 +103,9 @@
 ### 页面 1：主菜单页面 (`MenuPanel`) 搭建
 1. 点击 `MenuPanel` 节点，在 Inspector 的 **UITransform** 中，将 Content Size 设为与 Canvas 一致（如 `720 x 1280`）。
 2. 在 `MenuPanel` 下右键创建：
-   - 一个 **Label** 节点，输入文字 `SpellBee`，字号设为 `72`，黄色，作为游戏大标题。
+   - 一个 **Label** 节点，输入文字 `SpellBee`，字号设为 `72`，颜色设为活泼的金黄色 **(Hex: #F0B90B)**，作为游戏大标题。
    - 一个 **Sprite** 节点，命名为 `BeeLogo`，拖入 `logo_bee.png` 纹理，在场景中调整至合适的大小和中央位置。
-   - 一个 **Button** 节点，作为“开始游戏”按钮。子 Label 写上“开始拼写 ▶”，设置一个绿色的圆角 Sprite 背景。
+   - 一个 **Button** 节点，作为“开始游戏”按钮。子 Label 写上“开始拼写 ▶”，设置一个可爱的卡通果绿色 **(Hex: #4CAF50)** 圆角 Sprite 背景。
 
 ### 页面 2：核心玩法页面 (`GamePanel`) 搭建
 1. 点击 `GamePanel` 节点，在右侧 Inspector 中，点击右上角的复选框，**取消勾选**（让它默认处于隐藏状态，由 GameManager 动态控制显示）。
@@ -113,7 +113,7 @@
    - **顶部进度条**：右键创建 **UI -> ProgressBar**，命名为 `LevelProgressBar`。
    - **进度文本**：右键创建 **Label**，命名为 `levelText`，字号 `28`，放置于进度条旁边，显示如 `Level 1/8`。
    - **单词插图**：右键创建 **Sprite**，命名为 `wordSprite`，大小调整为大约 `250 x 250`，放在屏幕中上部。
-   - **中文释义**：在插图下方新建 **Label**，命名为 `translationLabel`，字号 `36`，颜色为灰色，显示中文提示。
+   - **中文释义**：在插图下方新建 **Label**，命名为 `translationLabel`，字号 `36`，颜色设为中灰色 **(Hex: #757575)**，显示中文提示。
    - **发音喇叭按钮**：新建一个 **Button**，拖入一个喇叭 Icon 或者 Label 写上“🔊 播放发音”。
    - **拼写插槽容器（重中之重）**：
      - 在 `GamePanel` 下新建空节点，重命名为 `spellContainer`。
