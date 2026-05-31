@@ -39,8 +39,8 @@
    - 确认 `levels.json` 配置文件已放置在 `assets/resources/configs/` 目录下。
 
 5. **设置图片资源类型 (SpriteFrame)**：
-   - 确认生成的 `logo_bee.png` 置于 `assets/resources/textures/`。
-   - 确认 8 张单词图（如 `apple.png`, `sun.png`）置于 `assets/resources/textures/words/`。
+   - 确认生成的 `logo_bee.png` 以及刚刚由 Stitch 设计生成的圆角虚线背景图 `slot_dashed.png` 置于 `assets/resources/textures/` 目录下。
+   - 确认 8 张单词图（如 `apple.png`, `sun.png`）置于 `assets/resources/textures/words/` 目录下。
    - **重要操作**：在左下角 **资源管理器** 中，按住 Shift 键选中所有的 `.png` 图片文件。
    - 看向右侧的 **属性检查器 (Inspector)**，找到 **Type** 属性（默认可能是 `texture`）。
    - 点击下拉菜单，将其修改为 **sprite-frame**。
@@ -78,8 +78,8 @@
 ### 步骤 2：创建“拼写卡槽”模板（对应上方用来填空的虚线框）
 1. 重复上面的步骤：在层级管理器新建一个空节点，命名为 `SpellSlot`。
 2. 在 Inspector 中为它添加以下三个组件：
-   - `cc.Sprite`：拖入一张圆角虚线背景图（作为填空虚线框），宽高在 **UITransform** 组件中设为 `80 x 90`。
-   - `cc.Button`：添加按钮组件，用于点击撤回。
+   - **`cc.Sprite`**：将从 Stitch 设计下载的圆角虚线背景图 `assets/resources/textures/slot_dashed` 拖入 **Sprite Frame** 槽位中。在 **UITransform** 组件中将 Content Size（宽高）设为 `80 x 90`。
+   - **`cc.Button`**：添加按钮组件，用于点击撤回。
    - 挂载自定义脚本 `SpellSlot`。
 3. 给 `SpellSlot` 节点新建一个 **Label** 子节点，命名为 `TextLabel`，字号设为 `48`，颜色设为深灰色，String 填空或写 `_`。
 4. 点击父节点 `SpellSlot`，将子节点 `TextLabel` 拖拽关联到 `SpellSlot` 脚本组件的 `Letter Label` 槽位中。
