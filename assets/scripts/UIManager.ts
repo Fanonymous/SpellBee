@@ -7,40 +7,40 @@ const { ccclass, property } = _decorator;
 @ccclass('UIManager')
 export class UIManager extends Component {
     @property(ProgressBar)
-    public progressBar: ProgressBar = null!;
+    private progressBar: ProgressBar = null!;
     
     @property(Label)
-    public levelText: Label = null!;
+    private levelText: Label = null!;
 
     @property(Sprite)
-    public wordSprite: Sprite = null!;
+    private wordSprite: Sprite = null!;
 
     @property(Label)
-    public translationLabel: Label = null!;
+    private translationLabel: Label = null!;
 
     @property(Node)
-    public spellContainer: Node = null!;
+    private spellContainer: Node = null!;
 
     @property(Node)
-    public optionsContainer: Node = null!;
+    private optionsContainer: Node = null!;
 
     @property(Prefab)
-    public spellSlotPrefab: Prefab = null!;
+    private spellSlotPrefab: Prefab = null!;
 
     @property(Prefab)
-    public letterCardPrefab: Prefab = null!;
+    private letterCardPrefab: Prefab = null!;
 
     @property(Node)
-    public menuPanel: Node = null!;
+    private menuPanel: Node = null!;
 
     @property(Node)
-    public gamePanel: Node = null!;
+    private gamePanel: Node = null!;
 
     @property(Node)
-    public resultPanel: Node = null!;
+    private resultPanel: Node = null!;
 
     @property(Label)
-    public scoreLabel: Label = null!;
+    private scoreLabel: Label = null!;
 
     private _activeSlots: SpellSlot[] = [];
     private _activeCards: LetterCard[] = [];

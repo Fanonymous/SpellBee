@@ -1,4 +1,4 @@
-import { resources, AudioClip, AudioSource, log } from 'cc';
+import { resources, AudioClip, AudioSource } from 'cc';
 
 export class AudioManager {
     private static _instance: AudioManager | null = null;
@@ -19,11 +19,11 @@ export class AudioManager {
     public playBGM(clipPath: string) {
         resources.load(clipPath, AudioClip, (err, clip) => {
             if (err) {
-                log('BGM load failed:', err);
+                console.error('BGM load failed:', err);
                 return;
             }
             this._bgmClip = clip;
-            if (this._audioSource) {
+            if (this._audioSource && this._audioSource.isValid) {
                 this._audioSource.clip = clip;
                 this._audioSource.loop = true;
                 this._audioSource.play();
@@ -34,10 +34,10 @@ export class AudioManager {
     public playSFX(clipPath: string) {
         resources.load(clipPath, AudioClip, (err, clip) => {
             if (err) {
-                log('SFX load failed:', err);
+                console.error('SFX load failed:', err);
                 return;
             }
-            if (this._audioSource) {
+            if (this._audioSource && this._audioSource.isValid) {
                 this._audioSource.playOneShot(clip, 1.0);
             }
         });
@@ -46,14 +46,18 @@ export class AudioManager {
     public playWordAudio(clipPath: string, callback?: () => void) {
         resources.load(clipPath, AudioClip, (err, clip) => {
             if (err) {
-                log('Word audio load failed:', err);
+                console.error('Word audio load failed:', err);
                 if (callback) callback();
                 return;
             }
-            if (this._audioSource) {
+            if (this._audioSource && this._audioSource.isValid) {
                 this._audioSource.playOneShot(clip, 1.2);
                 if (callback) {
-                    setTimeout(callback, clip.duration * 1000);
+                    setTimeout(() => {
+                        if (this._audioSource && this._audioSource.isValid) {
+                            callback();
+                        }
+                    }, clip.duration * 1000);
                 }
             } else if (callback) {
                 callback();

@@ -32,7 +32,7 @@ export class GameManager extends Component {
         AudioManager.instance.playBGM('audio/bgm');
         
         resources.load('configs/levels', JsonAsset, (err, jsonAsset) => {
-            if (err) {
+            if (err || !jsonAsset || !jsonAsset.json) {
                 console.error('Failed to load level configs:', err);
                 return;
             }
@@ -116,13 +116,15 @@ export class GameManager extends Component {
         const slots = this.uiManager.activeSlots;
         const currentSpelling = slots.map(s => s.letter).join('');
 
+        const capturedLevelIndex = LevelManager.instance.currentLevelIndex;
+
         if (currentSpelling === word) {
             this._gameState = GameState.LEVEL_COMPLETE;
             this._score += 100;
             AudioManager.instance.playSFX('audio/success');
             
             AudioManager.instance.playWordAudio(this._currentLevelData.audio, () => {
-                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE) {
+                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE || LevelManager.instance.currentLevelIndex !== capturedLevelIndex) {
                     return;
                 }
                 
@@ -140,7 +142,7 @@ export class GameManager extends Component {
             this._gameState = GameState.LEVEL_COMPLETE;
             this._nextLevelTimeoutId = setTimeout(() => {
                 this._nextLevelTimeoutId = null;
-                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE) return;
+                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE || LevelManager.instance.currentLevelIndex !== capturedLevelIndex) return;
                 this._gameState = GameState.PLAYING;
                 this.resetSpelling();
             }, 600);

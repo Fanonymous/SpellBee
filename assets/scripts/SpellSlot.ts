@@ -4,7 +4,7 @@ const { ccclass, property } = _decorator;
 @ccclass('SpellSlot')
 export class SpellSlot extends Component {
     @property(Label)
-    public letterLabel: Label = null!;
+    private letterLabel: Label = null!;
 
     private _letter: string = '';
     private _index: number = -1;
