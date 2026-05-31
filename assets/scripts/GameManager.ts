@@ -26,6 +26,7 @@ export class GameManager extends Component {
     private _score: number = 0;
     private _spellInput: { card: LetterCard, slot: SpellSlot }[] = [];
     private _nextLevelTimeoutId: any = null;
+    private _spellCheckSessionId: number = 0;
 
     start() {
         AudioManager.instance.init(this.audioSource);
@@ -44,6 +45,7 @@ export class GameManager extends Component {
     }
 
     public showMainMenu() {
+        this._spellCheckSessionId++;
         this.clearNextLevelTimeout();
         this._gameState = GameState.MENU;
         this._score = 0;
@@ -58,6 +60,7 @@ export class GameManager extends Component {
     }
 
     private loadCurrentLevel() {
+        this._spellCheckSessionId++;
         this.clearNextLevelTimeout();
         this._gameState = GameState.PLAYING;
         
@@ -116,7 +119,7 @@ export class GameManager extends Component {
         const slots = this.uiManager.activeSlots;
         const currentSpelling = slots.map(s => s.letter).join('');
 
-        const capturedLevelIndex = LevelManager.instance.currentLevelIndex;
+        const capturedSessionId = this._spellCheckSessionId;
 
         if (currentSpelling === word) {
             this._gameState = GameState.LEVEL_COMPLETE;
@@ -124,7 +127,7 @@ export class GameManager extends Component {
             AudioManager.instance.playSFX('audio/success');
             
             AudioManager.instance.playWordAudio(this._currentLevelData.audio, () => {
-                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE || LevelManager.instance.currentLevelIndex !== capturedLevelIndex) {
+                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE || this._spellCheckSessionId !== capturedSessionId) {
                     return;
                 }
                 
@@ -142,7 +145,7 @@ export class GameManager extends Component {
             this._gameState = GameState.LEVEL_COMPLETE;
             this._nextLevelTimeoutId = setTimeout(() => {
                 this._nextLevelTimeoutId = null;
-                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE || LevelManager.instance.currentLevelIndex !== capturedLevelIndex) return;
+                if (!this.isValid || this._gameState !== GameState.LEVEL_COMPLETE || this._spellCheckSessionId !== capturedSessionId) return;
                 this._gameState = GameState.PLAYING;
                 this.resetSpelling();
             }, 600);
