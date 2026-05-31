@@ -52,14 +52,18 @@ export class UIManager extends Component {
     }
 
     public updateLevelUI(current: number, total: number, data: LevelData, shuffledLetters: string[], 
-                          onLetterClick: (card: LetterCard) => void, onSlotClick: (slot: SpellSlot) => void) {
+                         onLetterClick: (card: LetterCard) => void, onSlotClick: (slot: SpellSlot) => void) {
         this.levelText.string = `Level ${current + 1}/${total}`;
         this.progressBar.progress = (current) / total;
         this.translationLabel.string = data.translation;
         
         resources.load(data.image + '/spriteFrame', SpriteFrame, (err, sf) => {
             if (err) {
-                log('Word image load failed:', err);
+                console.error(`Word image load failed for path: ${data.image}`, err);
+                return;
+            }
+            // 防御性校验：如果组件已被销毁，直接返回
+            if (!this.isValid || !this.wordSprite || !this.wordSprite.isValid) {
                 return;
             }
             this.wordSprite.spriteFrame = sf;
