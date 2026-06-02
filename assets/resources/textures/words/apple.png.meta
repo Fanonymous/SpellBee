@@ -42,13 +42,13 @@
         "trimThreshold": 1,
         "rotated": false,
         "offsetX": 0,
-        "offsetY": 0,
-        "trimX": 0,
-        "trimY": 0,
-        "width": 1024,
-        "height": 1024,
-        "rawWidth": 1024,
-        "rawHeight": 1024,
+        "offsetY": -0.5,
+        "trimX": 29,
+        "trimY": 29,
+        "width": 442,
+        "height": 443,
+        "rawWidth": 500,
+        "rawHeight": 500,
         "borderTop": 0,
         "borderBottom": 0,
         "borderLeft": 0,
@@ -60,17 +60,17 @@
         "meshType": 0,
         "vertices": {
           "rawPosition": [
-            -512,
-            -512,
+            -221,
+            -221.5,
             0,
-            512,
-            -512,
+            221,
+            -221.5,
             0,
-            -512,
-            512,
+            -221,
+            221.5,
             0,
-            512,
-            512,
+            221,
+            221.5,
             0
           ],
           "indexes": [
@@ -82,33 +82,33 @@
             3
           ],
           "uv": [
-            0,
-            1024,
-            1024,
-            1024,
-            0,
-            0,
-            1024,
-            0
+            29,
+            471,
+            471,
+            471,
+            29,
+            28,
+            471,
+            28
           ],
           "nuv": [
-            0,
-            0,
-            1,
-            0,
-            0,
-            1,
-            1,
-            1
+            0.058,
+            0.056,
+            0.942,
+            0.056,
+            0.058,
+            0.942,
+            0.942,
+            0.942
           ],
           "minPos": [
-            -512,
-            -512,
+            -221,
+            -221.5,
             0
           ],
           "maxPos": [
-            512,
-            512,
+            221,
+            221.5,
             0
           ]
         },
@@ -128,7 +128,7 @@
   "userData": {
     "type": "sprite-frame",
     "fixAlphaTransparencyArtifacts": false,
-    "hasAlpha": false,
+    "hasAlpha": true,
     "redirect": "399d90a1-46ca-4bdc-ba0b-c7734aee2f23@6c48a"
   }
 }
