@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Sprite, Label, Prefab, instantiate, resources, SpriteFrame, log, ProgressBar, tween, Vec3, Layout } from 'cc';
+import { _decorator, Component, Node, Sprite, Label, Prefab, instantiate, resources, SpriteFrame, log, ProgressBar, tween, Vec3, Layout, UITransform } from 'cc';
 import { LevelData } from './LevelManager';
 import { SpellSlot } from './SpellSlot';
 import { LetterCard } from './LetterCard';
@@ -87,20 +87,54 @@ export class UIManager extends Component {
             spellLayout.updateLayout();
         }
 
+        // 清空容器，准备动态排列待选卡片
         this.optionsContainer.removeAllChildren();
         this._activeCards = [];
-        shuffledLetters.forEach(char => {
-            const node = instantiate(this.letterCardPrefab);
-            this.optionsContainer.addChild(node);
-            const card = node.getComponent(LetterCard);
-            if (card) {
-                card.init(char, onLetterClick);
-                this._activeCards.push(card);
+
+        // 动态设置 optionsContainer 为垂直排列，子行在容器内水平居中
+        const containerLayout = this.optionsContainer.getComponent(Layout);
+        if (containerLayout) {
+            containerLayout.type = Layout.Type.VERTICAL;
+            containerLayout.resizeMode = Layout.ResizeMode.CONTAINER;
+            containerLayout.spacingY = 20;
+            containerLayout.alignHorizontal = true;
+        }
+
+        const totalLetters = shuffledLetters.length;
+        const maxPerLine = 6;
+        const lineCount = totalLetters <= maxPerLine ? 1 : 2;
+        const perLine = Math.ceil(totalLetters / lineCount);
+
+        for (let l = 0; l < lineCount; l++) {
+            const rowNode = new Node(`LetterRow_${l}`);
+            this.optionsContainer.addChild(rowNode);
+
+            // 动态挂载 UI 基础尺寸组件和 Layout 排列组件
+            rowNode.addComponent(UITransform);
+            const rowLayout = rowNode.addComponent(Layout);
+            rowLayout.type = Layout.Type.HORIZONTAL;
+            rowLayout.resizeMode = Layout.ResizeMode.CONTAINER;
+            rowLayout.spacingX = 20;
+
+            const startIndex = l * perLine;
+            const endIndex = Math.min(startIndex + perLine, totalLetters);
+
+            for (let i = startIndex; i < endIndex; i++) {
+                const char = shuffledLetters[i];
+                const cardNode = instantiate(this.letterCardPrefab);
+                rowNode.addChild(cardNode);
+
+                const card = cardNode.getComponent(LetterCard);
+                if (card) {
+                    card.init(char, onLetterClick);
+                    this._activeCards.push(card);
+                }
             }
-        });
-        const optionsLayout = this.optionsContainer.getComponent(Layout);
-        if (optionsLayout) {
-            optionsLayout.updateLayout();
+            rowLayout.updateLayout();
+        }
+
+        if (containerLayout) {
+            containerLayout.updateLayout();
         }
     }
 
