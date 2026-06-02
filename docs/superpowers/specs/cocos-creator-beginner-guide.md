@@ -126,9 +126,14 @@
      - **添加组件**：输入 `Layout` 并挂载。
      - **Layout 组件属性设置**：
        - **Type** 改为 `GRID`（网格排布）。
-       - **Resize Mode** 改为 `CONTAINER`。
-       - **Cell Size** 设为 `90 x 90`（与我们的 LetterCardCardPrefab 大小一致）。
+       - **Resize Mode** 改为 `CONTAINER`（高度自适应）。
+       - **Cell Size** 设为 `90 x 90`（与我们的 LetterCard 预制体大小一致）。
        - **Spacing X** 和 **Spacing Y** 设为 `20`。
+     - **⚠️ 避坑设置（重要！解决字母卡片竖着排列的问题）**：
+       - 点击选中层级管理器中的 `optionsContainer` 节点。
+       - 查看右侧属性检查器（Inspector）中的 **`cc.UITransform`** 组件。
+       - 默认创建的空节点 Width 可能是 0 或 100。在 `GRID` 网格模式下，若宽度不够容纳两个卡片（90 * 2 + 20），子节点就会被迫全部换行，导致它们呈单列竖着排列。
+       - **请务必手动将 `Content Size` 的 `Width`（宽度）设置为 `600` 或 `650`**。这样卡片就会自然地在横向上排开，排满一行后才换行。
    - **辅助控制按钮**：
      - 新建两个按钮，分别命名为 `BtnReset` (Label写 "🔄 重置") 和 `BtnHint` (Label写 "💡 提示")。
 

@@ -1,4 +1,4 @@
-import { _decorator, Component, Node, Sprite, Label, Prefab, instantiate, resources, SpriteFrame, log, ProgressBar, tween, Vec3 } from 'cc';
+import { _decorator, Component, Node, Sprite, Label, Prefab, instantiate, resources, SpriteFrame, log, ProgressBar, tween, Vec3, Layout } from 'cc';
 import { LevelData } from './LevelManager';
 import { SpellSlot } from './SpellSlot';
 import { LetterCard } from './LetterCard';
@@ -82,6 +82,10 @@ export class UIManager extends Component {
                 this._activeSlots.push(slot);
             }
         }
+        const spellLayout = this.spellContainer.getComponent(Layout);
+        if (spellLayout) {
+            spellLayout.updateLayout();
+        }
 
         this.optionsContainer.removeAllChildren();
         this._activeCards = [];
@@ -94,6 +98,10 @@ export class UIManager extends Component {
                 this._activeCards.push(card);
             }
         });
+        const optionsLayout = this.optionsContainer.getComponent(Layout);
+        if (optionsLayout) {
+            optionsLayout.updateLayout();
+        }
     }
 
     public get activeSlots(): SpellSlot[] {
