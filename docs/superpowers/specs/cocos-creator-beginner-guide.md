@@ -75,15 +75,22 @@
    - 用鼠标把 `LetterCard` 节点从左侧的 **层级管理器** 直接**拖拽**到左下角的 `assets/prefabs/` 文件夹内。你会发现该节点的图标变成了绿色，这代表 **Prefab 预制体模板制作成功**！
    - 右键点击层级管理器中的 `LetterCard`，选择 **删除 (Delete)**（因为我们已经存为模板了，场景中不需要它了）。
 
-### 步骤 2：创建“拼写卡槽”模板（对应上方用来填空的虚线框）
-1. 重复上面的步骤：在层级管理器新建一个空节点，命名为 `SpellSlot`。
-2. 在 Inspector 中为它添加以下三个组件：
-   - **`cc.Sprite`**：将从 Stitch 设计下载的圆角虚线背景图 `assets/resources/textures/slot_dashed` 拖入 **Sprite Frame** 槽位中。在 **UITransform** 组件中将 Content Size（宽高）设为 `80 x 90`。
+### 步骤 2：创建“拼写卡槽”模板（支持虚线框/实心背景动态切换）
+1. 在层级管理器新建一个空节点，命名为 `SpellSlot`。在 `UITransform` 中设置其 Content Size（宽高）为 `80 x 90`。
+2. 在 Inspector 中为 `SpellSlot` 添加组件：
    - **`cc.Button`**：添加按钮组件，用于点击撤回。
-   - 挂载自定义脚本 `SpellSlot`。
-3. 给 `SpellSlot` 节点新建一个 **Label** 子节点，命名为 `TextLabel`，字号设为 `48`，颜色设为深灰色 **(Hex: #3D3D3D)**，String 填空或写 `_`。
-4. 点击父节点 `SpellSlot`，将子节点 `TextLabel` 拖拽关联到 `SpellSlot` 脚本组件的 `Letter Label` 槽位中。
-5. 将 `SpellSlot` 节点从层级管理器中拖拽到 `assets/prefabs/` 文件夹下生成 Prefab，然后删除场景中的 `SpellSlot`。
+   - 挂载自定义脚本 **`SpellSlot`**。
+3. 在 `SpellSlot` 节点下创建两个 **Sprite** 子节点：
+   - 右键点击 `SpellSlot` 选择 **创建 -> 2D 对象 -> 精灵 (Sprite)**，重命名该子节点为 `line`（作为未选字母时的虚线框）。在它的 Sprite 组件中拖入虚线框图片（如 `slot_dashed`）。
+   - 再次右键点击 `SpellSlot` 选择 **创建 -> 2D 对象 -> 精灵 (Sprite)**，重命名该子节点为 `bg`（作为已填字母时的背景）。在它的 Sprite 组件中拖入您的实心背景图。
+4. 在 `SpellSlot` 节点下创建一个 **Label** 子节点：
+   - 右键点击 `SpellSlot` 选择 **创建 -> 2D 对象 -> 文本 (Label)**，重命名为 `TextLabel`。字号设为 `48`，颜色设为深灰色 **(Hex: #3D3D3D)**，String 留空或默认设为 `_`。
+5. **绑定脚本与制作模板**：
+   - 点击父节点 `SpellSlot`。在右侧挂载的 `SpellSlot` 脚本组件上：
+     - 将子节点 `TextLabel` 拖入 `Letter Label` 槽位中。
+     - 将子节点 `line` 拖入 `Line` 槽位中（若没有手动拖入，脚本运行时也会自动寻找名为 `line` 的子节点）。
+     - 将子节点 `bg` 拖入 `Bg` 槽位中（若没有手动拖入，脚本运行时也会自动寻找名为 `bg` 的子节点）。
+   - 将 `SpellSlot` 节点从层级管理器中拖拽到 `assets/prefabs/` 文件夹下生成 Prefab，然后删除场景中的 `SpellSlot`。
 
 ---
 
