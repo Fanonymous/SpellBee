@@ -15,8 +15,6 @@ export class UIManager extends Component {
     @property(Sprite)
     private wordSprite: Sprite = null!;
 
-    @property(Label)
-    private translationLabel: Label = null!;
 
     @property(Node)
     private spellContainer: Node = null!;
@@ -55,7 +53,6 @@ export class UIManager extends Component {
                          onLetterClick: (card: LetterCard) => void, onSlotClick: (slot: SpellSlot) => void) {
         this.levelText.string = `Level ${current + 1}/${total}`;
         this.progressBar.progress = (current) / total;
-        this.translationLabel.string = data.translation;
         
         resources.load(data.image + '/spriteFrame', SpriteFrame, (err, sf) => {
             if (err) {

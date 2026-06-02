@@ -113,7 +113,6 @@
    - **顶部进度条**：右键创建 **UI -> ProgressBar**，命名为 `LevelProgressBar`。
    - **进度文本**：右键创建 **Label**，命名为 `levelText`，字号 `28`，放置于进度条旁边，显示如 `Level 1/8`。
    - **单词插图**：右键创建 **Sprite**，命名为 `wordSprite`，大小调整为大约 `250 x 250`，放在屏幕中上部。
-   - **中文释义**：在插图下方新建 **Label**，命名为 `translationLabel`，字号 `36`，颜色设为中灰色 **(Hex: #757575)**，显示中文提示。
    - **发音喇叭按钮**：新建一个 **Button**，拖入一个喇叭 Icon 或者 Label 写上“🔊 播放发音”。
    - **拼写插槽容器（重中之重）**：
      - 在 `GamePanel` 下新建空节点，重命名为 `spellContainer`。
@@ -158,7 +157,6 @@
      - `Progress Bar` ➡️ 拖入 `LevelProgressBar`
      - `Level Text` ➡️ 拖入 `levelText`
      - `Word Sprite` ➡️ 拖入 `wordSprite`
-     - `Translation Label` ➡️ 拖入 `translationLabel`
      - `Spell Container` ➡️ 拖入 `spellContainer`
      - `Options Container` ➡️ 拖入 `optionsContainer`
      - `Menu Panel` ➡️ 拖入 `MenuPanel`
