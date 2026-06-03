@@ -68,7 +68,7 @@ export class GameManager extends Component {
         this._currentLevelData = lm.getCurrentLevelData();
         if (!this._currentLevelData) {
             this._gameState = GameState.VICTORY;
-            this.uiManager.showVictoryOverlay(this._score);
+            this.uiManager.showVictoryOverlay();
             return;
         }
         this._spellInput = [];
@@ -136,7 +136,7 @@ export class GameManager extends Component {
                     this.loadCurrentLevel();
                 } else {
                     this._gameState = GameState.VICTORY;
-                    this.uiManager.showVictoryOverlay(this._score);
+                    this.uiManager.showVictoryOverlay();
                 }
             });
         } else {

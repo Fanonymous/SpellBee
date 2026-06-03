@@ -37,9 +37,6 @@ export class UIManager extends Component {
     @property(Node)
     private resultPanel: Node = null!;
 
-    @property(Label)
-    private scoreLabel: Label = null!;
-
     @property(Node)
     private logoNode: Node = null!;
 
@@ -180,8 +177,7 @@ export class UIManager extends Component {
             .start();
     }
 
-    public showVictoryOverlay(score: number) {
+    public showVictoryOverlay() {
         this.resultPanel.active = true;
-        this.scoreLabel.string = `🏆 最终得分: ${score}`;
     }
 }

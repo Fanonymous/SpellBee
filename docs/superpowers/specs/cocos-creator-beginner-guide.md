@@ -150,7 +150,6 @@
 1. 点击 `ResultPanel` 并**取消勾选**隐藏它。
 2. 在其下右键创建：
    - 一个大背景 Sprite 作为奖状。
-   - 一个 Label 命名为 `scoreLabel`，字号 `36`，显示得分。
    - 一个“重新开始”按钮，绑定返回主菜单的逻辑。
 
 ---
@@ -176,7 +175,6 @@
      - `Menu Panel` ➡️ 拖入 `MenuPanel`
      - `Game Panel` ➡️ 拖入 `GamePanel`
      - `Result Panel` ➡️ 拖入 `ResultPanel`
-     - `Score Label` ➡️ 拖入 `scoreLabel`
      - `Logo Node` ➡️ 拖入 `MenuPanel` 下创建的 `BeeLogo` 节点
     - 接着，从左下角的 **资源管理器（Assets Panel）的 `prefabs/` 目录中**，拖入预制体模板：
      - `Spell Slot Prefab` ➡️ 拖入 `SpellSlot.prefab`
