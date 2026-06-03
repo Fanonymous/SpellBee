@@ -614,99 +614,53 @@
         </div>
     </section>
 
-        <!-- 第三大块：开发过程 -->
+            <!-- 第三大块：开发过程 -->
     <section class="card" id="development-process">
         <h2 class="section-title">开发过程</h2>
         
-        <p style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 25px; border-left: 3px solid var(--primary); padding-left: 15px;">
-            在本次《SpellBee》小游戏开发中，我们依托智能体技能框架与严格的工程规范，探索出了高效的人机协同范式。
+        <p style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 25px; border-left: 3px solid var(--primary); padding-left: 15px; line-height: 1.7;">
+            在本次开发中，我们使用了 <strong>superpowers</strong>（Antigravity 平台自带的 Agent 核心开发技能框架，用于处理文件修改、命令运行等自动化控制）和 <strong>karpathy-guidelines</strong>（一套规范 Agent 编码行为、减少大模型在重构时产生幻觉与竞态的安全指导原则）。
         </p>
 
-        <!-- 规范与工具指引 -->
-        <div class="vs-card ag-style" style="margin-bottom: 40px; background: rgba(229, 169, 59, 0.02); border-color: rgba(229, 169, 59, 0.15);">
-            <div class="vs-header-title">🛠️ 核心开发规范与技能库</div>
-            <p class="vs-desc" style="margin-bottom: 0; line-height: 1.7; color: var(--text-muted);">
-                在开发全程，我们遵循了 <strong>superpowers</strong>（智能体高级技能框架，提供多通道资源管理与安全指令边界）与 <strong>karpathy-guidelines</strong>（倡导小步提交、防御性编程与基于测试驱动的并发竞态消除规范）两大核心规范，确保 AI Agent 与人类开发者的协同编写始终处于高内聚、零幻觉的工程状态。
-            </p>
-        </div>
-
-        <!-- 阶段一：头脑风暴过程 -->
-        <div class="dev-phase" style="margin-bottom: 45px;">
-            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; color: #FFFFFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--primary); font-weight: 700;">Phase 01</span> 头脑风暴与前期规划
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
-                在项目启动期，通过云端设计系统 Stitch 与 Cocos Creator 引擎进行深入的思想碰撞与原型勾勒。在这个阶段，我们对整体视觉、虚线拼写槽的布局尺寸以及首个场景的节点架构进行了精细规划。
-            </p>
-            <div class="results-preview" style="grid-template-columns: repeat(5, 1fr); gap: 15px; margin-bottom: 15px;">
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image1.png', '图 1: Stitch 整体设计稿。云端设计系统规划的 SpellBee 卡片风格与配色')">
-                    <img src="doc_images/image1.png" alt="Stitch设计稿">
-                    <div class="preview-label" style="font-size: 0.7rem;">Stitch 设计资产</div>
-                </div>
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image2.png', '图 2: Cocos Creator 的场景搭建与层级管理器。在层级管理器中新建 Panel 骨架阶段。')">
-                    <img src="doc_images/image2.png" alt="初始化场景骨架">
-                    <div class="preview-label" style="font-size: 0.7rem;">初始化场景骨架</div>
-                </div>
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image3.png', '图 3: GameManager 脚本挂载与组件槽位。')">
-                    <img src="doc_images/image3.png" alt="GameManager中枢绑定">
-                    <div class="preview-label" style="font-size: 0.7rem;">中枢绑定</div>
-                </div>
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image4.png', '图 4: UIManager 组件槽位绑定。')">
-                    <img src="doc_images/image4.png" alt="UIManager序列化">
-                    <div class="preview-label" style="font-size: 0.7rem;">UIManager 序列化</div>
-                </div>
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image5.png', '图 5: optionsContainer 在 GRID 下排排布偏左问题。')">
-                    <img src="doc_images/image5.png" alt="排版缺陷">
-                    <div class="preview-label" style="font-size: 0.7rem;">排版缺陷定位</div>
-                </div>
+        <!-- 头脑风暴过程 -->
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #FFFFFF; margin-top: 35px; margin-bottom: 15px;">
+            头脑风暴过程
+        </h3>
+        <div class="results-preview" style="grid-template-columns: repeat(5, 1fr); gap: 15px; margin-bottom: 30px;">
+            <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image1.png', '图 1: Stitch 整体设计稿。云端设计系统规划的 SpellBee 卡片风格与配色')">
+                <img src="doc_images/image1.png" alt="Stitch设计稿">
+                <div class="preview-label" style="font-size: 0.7rem;">图 1: Stitch 设计资产</div>
+            </div>
+            <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image2.png', '图 2: Cocos Creator 的场景搭建与层级管理器。在层级管理器中新建 Panel 骨架阶段。')">
+                <img src="doc_images/image2.png" alt="初始化场景骨架">
+                <div class="preview-label" style="font-size: 0.7rem;">图 2: 初始化场景骨架</div>
+            </div>
+            <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image3.png', '图 3: GameManager 脚本挂载与组件槽位。')">
+                <img src="doc_images/image3.png" alt="GameManager中枢绑定">
+                <div class="preview-label" style="font-size: 0.7rem;">图 3: 中枢绑定</div>
+            </div>
+            <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image4.png', '图 4: UIManager 组件槽位绑定。')">
+                <img src="doc_images/image4.png" alt="UIManager序列化">
+                <div class="preview-label" style="font-size: 0.7rem;">图 4: UIManager 序列化</div>
+            </div>
+            <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image5.png', '图 5: optionsContainer 在 GRID 下排排布偏左问题。')">
+                <img src="doc_images/image5.png" alt="排版缺陷">
+                <div class="preview-label" style="font-size: 0.7rem;">图 5: 排版缺陷定位</div>
             </div>
         </div>
 
-        <!-- 阶段二：代码开发过程 -->
-        <div class="dev-phase" style="margin-bottom: 45px;">
-            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; color: #FFFFFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--primary); font-weight: 700;">Phase 02</span> 核心逻辑与代码开发
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
-                代码重构与核心逻辑编写阶段。我们使用 Antigravity IDE 的多视窗差异对比，对 GameManager 的状态机进行了重构，并实现了选项卡片的自动多行居中排列算法。
-            </p>
-            <div class="results-preview" style="grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 15px; max-width: 600px;">
-                <div class="preview-img-box" style="height: 150px;" onclick="openLightbox('doc_images/image6.png', '图 6: 通过代码动态生成 Row 进行多行水平居中。')">
-                    <img src="doc_images/image6.png" alt="自动分行">
-                    <div class="preview-label">动态分行居中</div>
-                </div>
-                <div class="preview-img-box" style="height: 150px;" onclick="openLightbox('doc_images/image10.jpeg', '图 10: GameManager 对比 Antigravity IDE 预览差异界面。')">
-                    <img src="doc_images/image10.jpeg" alt="Antigravity IDE 差异预览">
-                    <div class="preview-label">IDE 代码差异比对</div>
-                </div>
+        <!-- 代码开发过程 -->
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.25rem; color: #FFFFFF; margin-top: 30px; margin-bottom: 15px;">
+            代码开发过程
+        </h3>
+        <div class="results-preview" style="grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 600px;">
+            <div class="preview-img-box" style="height: 150px;" onclick="openLightbox('doc_images/image6.png', '图 6: 通过代码动态生成 Row 进行多行水平居中。')">
+                <img src="doc_images/image6.png" alt="自动分行">
+                <div class="preview-label">图 6: 动态分行居中</div>
             </div>
-        </div>
-
-        <!-- 阶段三：微信适配与真机交付 -->
-        <div class="dev-phase">
-            <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.3rem; color: #FFFFFF; margin-bottom: 12px; display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--primary); font-weight: 700;">Phase 03</span> 微信平台适配与真机部署
-            </h3>
-            <p style="color: var(--text-muted); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px;">
-                在微信小游戏环境部署时，克服了 2MB 首包体积限制，并通过创建空占位脚本完美解决了微信加载子包时强制寻找 index.js 的黑屏漏洞。
-            </p>
-            <div class="results-preview" style="grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 15px;">
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image7.png', '图 7: 微信小游戏真机包体超过 2M 报错拦截。')">
-                    <img src="doc_images/image7.png" alt="包体超限">
-                    <div class="preview-label" style="font-size: 0.7rem;">首包体积报错</div>
-                </div>
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image8.png', '图 8: 将音频与图片移动到 assets/ 根目录并配置为 Bundle。')">
-                    <img src="doc_images/image8.png" alt="分包拆分">
-                    <div class="preview-label" style="font-size: 0.7rem;">分包体积瘦身</div>
-                </div>
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image9.jpeg', '图 9: 解决微信缺少 index.js 的占位脚本结构。')">
-                    <img src="doc_images/image9.jpeg" alt="微信占位脚本">
-                    <div class="preview-label" style="font-size: 0.7rem;">微信加载防黑屏</div>
-                </div>
-                <div class="preview-img-box" style="height: 120px;" onclick="openLightbox('doc_images/image11.jpeg', '图 11: 微信小游戏真机成功加载运行效果。')">
-                    <img src="doc_images/image11.jpeg" alt="真机成功运行">
-                    <div class="preview-label" style="font-size: 0.7rem;">真机完美秒开</div>
-                </div>
+            <div class="preview-img-box" style="height: 150px;" onclick="openLightbox('doc_images/image10.jpeg', '图 10: GameManager 对比 Antigravity IDE 预览差异界面。')">
+                <img src="doc_images/image10.jpeg" alt="Antigravity IDE 差异预览">
+                <div class="preview-label">图 10: IDE 代码差异比对</div>
             </div>
         </div>
     </section>
