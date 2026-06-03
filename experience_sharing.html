@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SpellBee 微信小游戏开发实践：Antigravity 2.0与Stitch的协同开发经历分享">
+    <title>SpellBee 开发分享：Antigravity + Stitch 的智能实践</title>
+    <!-- 引入 Outfit 与 Inter 高端现代字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* 核心设计系统与色彩体系 (深暗炫酷风格) */
+        :root {
+            --bg-color: #080B11;
+            --card-bg: rgba(15, 22, 36, 0.75);
+            --border-color: rgba(229, 169, 59, 0.18);
+            --primary: #E5A93B; /* 蜜蜂黄 */
+            --primary-gradient: linear-gradient(135deg, #F0B90B 0%, #D48C11 100%);
+            --secondary: #10B981; /* 极光绿 */
+            --secondary-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            --text-main: #F1F5F9;
+            --text-muted: #94A3B8;
+            --glass-blur: blur(16px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 背景装饰炫光 */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(229, 169, 59, 0.08) 0%, rgba(0,0,0,0) 70%);
+            top: -250px;
+            right: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, rgba(0,0,0,0) 70%);
+            top: 800px;
+            left: -100px;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Header (Hero Section) */
+        header {
+            text-align: center;
+            padding: 80px 0 50px 0;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(229, 169, 59, 0.08);
+            color: var(--primary);
+            border: 1px solid rgba(229, 169, 59, 0.25);
+            padding: 6px 18px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 40%, var(--primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 18px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        .section-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            color: #FFFFFF;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 24px;
+            background: var(--primary-gradient);
+            border-radius: 4px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 50px;
+            backdrop-filter: var(--glass-blur);
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
+            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(229, 169, 59, 0.35);
+            box-shadow: 0 20px 60px rgba(229, 169, 59, 0.08);
+        }
+
+        /* 实践步骤 */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+
+        @media (max-width: 768px) {
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .step-item {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid rgba(229, 169, 59, 0.15);
+        }
+
+        .step-num {
+            font-family: 'Outfit', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            opacity: 0.8;
+            margin-bottom: 8px;
+            line-height: 1;
+        }
+
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+
+        .experience-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-align: justify;
+        }
+
+        /* 对比区域 */
+        .vs-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .vs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .vs-card {
+            background: rgba(255, 255, 255, 0.015);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .vs-card::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            top: -75px;
+            right: -75px;
+            border-radius: 50%;
+            z-index: 0;
+            filter: blur(40px);
+            pointer-events: none;
+        }
+
+        .vs-card.ag-style {
+            border-color: rgba(229, 169, 59, 0.25);
+        }
+
+        .vs-card.ag-style::before {
+            background: rgba(229, 169, 59, 0.15);
+        }
+
+        .vs-card.ide-style {
+            border-color: rgba(16, 185, 129, 0.25);
+        }
+
+        .vs-card.ide-style::before {
+            background: rgba(16, 185, 129, 0.15);
+        }
+
+        .vs-header-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ag-style .vs-header-title {
+            color: var(--primary);
+        }
+
+        .ide-style .vs-header-title {
+            color: var(--secondary);
+        }
+
+        .vs-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            padding: 18px 24px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            color: #FFFFFF;
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        /* 真实截图画廊区 */
+        .gallery-title-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 200px;
+            background: #0f131a;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover .image-wrapper img {
+            transform: scale(1.08);
+        }
+
+        .item-info {
+            padding: 15px 20px;
+            background: rgba(18, 24, 38, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .item-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 5px;
+        }
+
+        .item-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* 视频播放器包装 */
+        .video-container {
+            margin-top: 50px;
+        }
+
+        .video-wrapper {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(229, 169, 59, 0.2);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            padding-top: 56.25%; /* 16:9 比例 */
+            box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+        }
+
+        .video-wrapper video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            outline: none;
+        }
+
+        .video-fallback {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, rgba(10, 14, 23, 0.98) 0%, rgba(20, 28, 45, 0.98) 100%);
+            color: var(--text-muted);
+            text-align: center;
+            padding: 30px;
+            z-index: 10;
+        }
+
+        /* Lightbox 灯箱大图预览 */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(6, 9, 15, 0.95);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox-content {
+            max-width: 85%;
+            max-height: 80%;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .lightbox.active .lightbox-content {
+            transform: scale(1);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: #FFFFFF;
+            cursor: pointer;
+            font-weight: 300;
+            transition: color 0.2s;
+        }
+
+        .lightbox-close:hover {
+            color: var(--primary);
+        }
+
+        .lightbox-caption {
+            position: absolute;
+            bottom: 40px;
+            text-align: center;
+            color: #FFFFFF;
+            font-size: 1.1rem;
+            font-weight: 500;
+            background: rgba(0,0,0,0.6);
+            padding: 8px 24px;
+            border-radius: 30px;
+        }
+
+        /* 页脚 */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 80px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="badge">智能联合实践成果</div>
+        <h1>Antigravity + Stitch 开发实战录</h1>
+        <p class="subtitle">基于 Cocos Creator 3.8.8 的 《SpellBee》 儿童英文听音拼写微信小游戏开发沉淀</p>
+    </header>
+
+    <!-- 实践经历板块 -->
+    <section class="card" id="experience">
+        <h2 class="section-title">Antigravity + Stitch 双剑合璧的实战经历</h2>
+        <div class="experience-grid">
+            <div class="step-item">
+                <div class="step-num">01</div>
+                <div class="step-title">Stitch 设计资产云同步</div>
+                <p class="experience-desc">
+                    我们在 **Stitch** 中规划并设计了游戏整体的高档扁平化 UI。通过调用 Stitch 上传及应用设计系统工具，将专为儿童定制的设计资产（例如黄色圆角虚线背景框 `slot_dashed.png`）完美同步生成，并直接作为本地卡槽的渲染 Sprite 节点，大大减轻了编辑器里的美术配置负担。
+                </p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">02</div>
+                <div class="step-title">Antigravity 搭建底层中枢</div>
+                <p class="experience-desc">
+                    **Antigravity** 操刀逻辑层，在 `assets/scripts/` 下编写了模块化、高健壮性的 TypeScript 组件脚本：包含提供洗牌与扩展混淆字母功能的 `LevelManager`、控制 UI 拼装与 Bounce/Shake 动画的 `UIManager`、保障异步资源防内存泄露的安全 `AudioManager` 以及驱动状态机和竞态防跳关会话隔离的 `GameManager`。
+                </p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">03</div>
+                <div class="step-title">微信分包瘦身与异常避坑</div>
+                <p class="experience-desc">
+                    为解决 2MB 主包体积超限，我们将 `audio` 和 `images` 作为本地 Bundle。针对微信分包加载时强制 require `index.js` 的错误（即使无脚本），Antigravity 预先注入 `AudioBundlePlaceholder.ts` 等空类占位脚本，强迫 Cocos 编译出代码入口，无痛解决微信端加载报错。
+                </p>
+            </div>
+            <div class="step-item">
+                <div class="step-num">04</div>
+                <div class="step-title">智能音频避让与自转星星雨</div>
+                <p class="experience-desc">
+                    为了最极致的儿童教学体验，我们增加了声音自动避让（播放真人发音时自动暂停背景音乐，播完再无缝接续播放）。同时，在结算页面通过动态生成的文本 Emoji ⭐ 字符，模拟出随风摇曳、随机大小自转飘落的金色星星雨特效，实现了零美术资源的梦幻场景。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工具对比板块 -->
+    <section class="card" id="ag-comparison">
+        <h2 class="section-title">Antigravity 2.0 与 Antigravity IDE 深度解析</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px;">
+            在此次小游戏工程设计中，我们灵活搭配并体验了控制台终端型的 Antigravity 2.0 协同开发框架与可视化图形化的 Antigravity IDE。以下为两者的对比差异：
+        </p>
+
+        <div class="vs-grid">
+            <div class="vs-card ag-style">
+                <div class="vs-header-title">Antigravity 2.0</div>
+                <p class="vs-desc">
+                    <strong>大局重构与全能控制台</strong>。作为全局重构大脑，它以高维的 Agent 形式，支配各专业子智能体（如规格审查员、代码质量审查员）分发工作，擅长解决并发竞态、包体优化等跨文件系统层面的深度重构。
+                </p>
+            </div>
+            <div class="vs-card ide-style">
+                <div class="vs-header-title">Antigravity IDE</div>
+                <p class="vs-desc">
+                    <strong>人机协同与可视化微调</strong>。作为图形化交互载体，它为开发者提供了极佳的实时渲染反馈、多视窗代码对比与行级修改一键应用预览，适合局部 Debug 与交互效果的调整。
+                </p>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 25%;">对比维度</th>
+                    <th style="width: 37.5%;">Antigravity 2.0 (控制台 Agent 流)</th>
+                    <th style="width: 37.5%;">Antigravity IDE (集成开发环境)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>交互界面与体验</strong></td>
+                    <td>纯命令行与脚本流，多任务并发执行，极简高效。</td>
+                    <td>可视化双窗格代码 Diff、直观的代码高亮与目录树预览。</td>
+                </tr>
+                <tr>
+                    <td><strong>Stitch 资产集成</strong></td>
+                    <td>自动化批量处理，在命令行实现远程同步和本地合并。</td>
+                    <td>所见即所得，通过可视化组件直观对比云端设计系统资产。</td>
+                </tr>
+                <tr>
+                    <td><strong>调试与质量管控</strong></td>
+                    <td>能自主撰写测试脚本，进行并发校验和竞态防死锁审查。</td>
+                    <td>深度集成真机与模拟器控制台，精准排查单点运行日志。</td>
+                </tr>
+                <tr>
+                    <td><strong>适用场景倾向</strong></td>
+                    <td>微信分包重组、音频自动避让中枢编写、防崩溃生命周期防御等。</td>
+                    <td>主场景 Widget 对齐调试、Logo 浮动缓动参数微调、连线报错分析。</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- 真实截图大事记画廊 -->
+    <section class="card" id="gallery-section">
+        <h2 class="section-title">本次开发实战全景截图 (来自《截图.docx》)</h2>
+        <p class="gallery-title-desc">
+            我们已全自动为您将项目根目录《截图.docx》文档内的原始图片提取到了本地 `doc_images/` 目录下。点击任意图片即可展开超清细节：
+        </p>
+
+        <div class="gallery-grid">
+            <!-- 循环排布解压出的图片 -->
+            <div class="gallery-item" onclick="openLightbox('doc_images/image1.png', '图 1: Stitch 上为 SpellBee 规划的设计稿')">
+                <div class="image-wrapper"><img src="doc_images/image1.png" alt="image1"></div>
+                <div class="item-info">
+                    <div class="item-title">图 1: Stitch 整体设计稿</div>
+                    <div class="item-desc">云端设计系统规划的 SpellBee 卡片风格与配色</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image2.png', '图 2: Cocos Creator 的场景搭建与层级管理器')">
+                <div class="image-wrapper"><img src="doc_images/image2.png" alt="image2"></div>
+                <div class="item-info">
+                    <div class="item-title">图 2: 场景搭建初期</div>
+                    <div class="item-desc">在 Cocos Creator 层级管理器中新建 Panel 骨架</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image3.png', '图 3: GameManager 脚本挂载与组件槽位')">
+                <div class="image-wrapper"><img src="doc_images/image3.png" alt="image3"></div>
+                <div class="item-info">
+                    <div class="item-title">图 3: 全局 GameManager 挂载</div>
+                    <div class="item-desc">Global 节点挂载核心脚本，准备进行属性拖拽</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image4.png', '图 4: UIManager 组件槽位绑定')">
+                <div class="image-wrapper"><img src="doc_images/image4.png" alt="image4"></div>
+                <div class="item-info">
+                    <div class="item-title">图 4: UIManager 属性连线</div>
+                    <div class="item-desc">将 Canvas 节点与拼写槽、待选卡片等节点和预制体关联</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image5.png', '图 5: optionsContainer 在 GRID 下排布偏左问题')">
+                <div class="image-wrapper"><img src="doc_images/image5.png" alt="image5"></div>
+                <div class="item-info">
+                    <div class="item-title">图 5: GRID 布局偏左缺陷</div>
+                    <div class="item-desc">未挂载 Widget 且宽度不足时，待选字母全部竖排且偏左</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image6.png', '图 6: 通过代码动态生成 Row 进行多行水平居中')">
+                <div class="image-wrapper"><img src="doc_images/image6.png" alt="image6"></div>
+                <div class="item-info">
+                    <div class="item-title">图 6: 自动行排版修复后</div>
+                    <div class="item-desc">卡片在屏幕正下方完美水平居中平铺，实现高端排版</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image7.png', '图 7: 微信小游戏真机包体超过 2M 报错拦截')">
+                <div class="image-wrapper"><img src="doc_images/image7.png" alt="image7"></div>
+                <div class="item-info">
+                    <div class="item-title">图 7: 主包 2MB 超限报错</div>
+                    <div class="item-desc">微信首包资源超大报错，微信开发者工具禁止预览</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image8.png', '图 8: 将音频与图片移动到 assets/ 根目录并配置为 Bundle')">
+                <div class="image-wrapper"><img src="doc_images/image8.png" alt="image8"></div>
+                <div class="item-info">
+                    <div class="item-title">图 8: 配置资源为 Asset Bundle</div>
+                    <div class="item-desc">在编辑器中将 audio 和 images 设为子包进行体积解耦</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image9.jpeg', '图 9: 解决微信缺少 index.js 的占位脚本结构')">
+                <div class="image-wrapper"><img src="doc_images/image9.jpeg" alt="image9"></div>
+                <div class="item-info">
+                    <div class="item-title">图 9: 分包占位脚本部署</div>
+                    <div class="item-desc">防范 require 报错，添加 AudioBundlePlaceholder 脚本</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image10.jpeg', '图 10: GameManager 对比 Antigravity IDE 预览差异界面')">
+                <div class="image-wrapper"><img src="doc_images/image10.jpeg" alt="image10"></div>
+                <div class="item-info">
+                    <div class="item-title">图 10: Antigravity IDE 差异预览</div>
+                    <div class="item-desc">在图形化 IDE 窗口中进行代码重构细节对比</div>
+                </div>
+            </div>
+
+            <div class="gallery-item" onclick="openLightbox('doc_images/image11.jpeg', '图 11: 微信小游戏真机成功加载运行效果')">
+                <div class="image-wrapper"><img src="doc_images/image11.jpeg" alt="image11"></div>
+                <div class="item-info">
+                    <div class="item-title">图 11: 成功通关完美运行</div>
+                    <div class="item-desc">包体通过瘦身，完美在真机上秒开，体验丝滑拼写</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 游戏试玩视频录制区 -->
+        <div class="video-container">
+            <h2 class="section-title">SpellBee 游戏真机/模拟器试玩录制</h2>
+            <div class="video-wrapper">
+                <video controls preload="metadata" poster="doc_images/image11.jpeg">
+                    <source src="doc_images/game_gameplay.mp4" type="video/mp4">
+                    您的浏览器不支持 HTML5 video 视频播放。
+                </video>
+                <!-- 视频缺失占位脚本 -->
+                <script>
+                    document.addEventListener('DOMContentLoaded', () => {
+                        const video = document.querySelector('video');
+                        video.addEventListener('error', () => {
+                            const fallback = document.createElement('div');
+                            fallback.className = 'video-fallback';
+                            fallback.innerHTML = `
+                                <div style="font-size: 3.5rem; margin-bottom: 15px;">🎮</div>
+                                <div style="font-size: 1.3rem; font-weight:600; color:#fff; margin-bottom: 8px;">试玩视频待添加</div>
+                                <div style="font-size:0.9rem; max-width: 480px; color: var(--text-muted);">
+                                    请录制一段您的 SpellBee 小游戏试玩视频，将其重命名为 <strong>game_gameplay.mp4</strong> 放入根目录的 <strong>doc_images</strong> 文件夹中，即可在此直接播放！
+                                </div>
+                            `;
+                            video.parentNode.appendChild(fallback);
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SpellBee 开发团队 · 由 Antigravity 2.0 与 Stitch 智能编写设计</p>
+    </footer>
+</div>
+
+<!-- Lightbox Modal -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" src="" alt="超清预览">
+    <div class="lightbox-caption" id="lightbox-caption"></div>
+</div>
+
+<script>
+    function openLightbox(imgSrc, captionText) {
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        
+        lightboxImg.src = imgSrc;
+        lightboxCaption.innerText = captionText;
+        
+        lightbox.classList.add('active');
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightbox').classList.remove('active');
+    }
+</script>
+
+</body>
+</html>
