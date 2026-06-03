@@ -676,67 +676,20 @@
         </div>
     </section>
 
-<!-- 第四大块：主流 AI 工具深度对决 -->
-    <section class="card" id="ag-comparison">
-        <h2 class="section-title">主流 AI 开发工具大对决：Antigravity 强在哪？</h2>
-        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px;">
-            在各大团队都在使用 Cursor、Copilot 等工具的今天，我们把本次实践中的 Antigravity 与市面上其他主流 AI 研发工具进行了横向深度对比，为您呈现最真实的硬核评测：
+    <!-- 第四部分：开发总结 -->
+    <section class="card" id="summary-section">
+        <h2 class="section-title">总结</h2>
+        
+        <p style="font-size: 1.15rem; color: var(--text-main); margin-bottom: 25px; line-height: 1.8; font-weight: 500; border-left: 3px solid var(--primary); padding-left: 15px;">
+            在 AI Agent 的深度赋能下，即使是单个开发者，在极短时间内独立交付一个高品质且具体可用的商业化产品也已经完全变为了可能，这极大加速了创意的落地过程。
         </p>
-
-        <div class="vs-grid">
-            <div class="vs-card ag-style">
-                <div class="vs-header-title">Antigravity 2.0 / IDE 双态协同</div>
-                <p class="vs-desc">
-                    <strong>控制度与重构深度的天花板</strong>。结合控制台型的大局重构 Agent 与本地高精度 IDE 差异对比面板。通过调用分工明确的专业子智能体（如规格审查、代码审查、UI同步）协同开发，保持极佳的工程质量和防御性。
-                </p>
-            </div>
-            <div class="vs-card ide-style">
-                <div class="vs-header-title">其他 Agent 工具（Cursor/Devin/Copilot）</div>
-                <p class="vs-desc">
-                    <strong>偏向单点或过度黑盒</strong>。单点自动补全缺乏上下文感知能力；而全自主 Agent 如 Devin 极易由于编译报错陷入无休止的“瞎猜重试”黑盒黑洞，且缺乏云端 UI 设计资产的闭环链路。
-                </p>
-            </div>
-        </div>
-
-        <table>
-            <thead>
-                <tr>
-                    <th style="width: 20%;">对比维度</th>
-                    <th style="width: 25%;">第一代补全工具<br>(GitHub Copilot/Tabnine)</th>
-                    <th style="width: 25%;">集成 AI 编辑器<br>(Cursor)</th>
-                    <th style="width: 30%;">多智能体协同框架<br>(Antigravity 2.0)</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><strong>重构范围与上下文</strong></td>
-                    <td><strong>行/段级补全</strong>。不理解文件关系，需要开发自己理清调用链路。</td>
-                    <td><strong>文件/项目级 Chat</strong>。在多文件复杂重构时，容易产生幻觉或丢失关键上下文。</td>
-                    <td><strong>系统级重构</strong>。拥有极强全局语义图，自主规划并创建/删除/修改多文件，确保签名一致。</td>
-                </tr>
-                <tr>
-                    <td><strong>错误处理与竞态防护</strong></td>
-                    <td><strong>无防范</strong>。直接生成垃圾代码，增加 Debug 成本。</td>
-                    <td><strong>被动修复</strong>。主要根据控制台报错信息进行被动式的头痛医头。</td>
-                    <td><strong>主动防御性编程</strong>。能在设计初期就通过 `Session ID`、`isValid` 拦截防范竞态和内存泄露。</td>
-                </tr>
-                <tr>
-                    <td><strong>UI 与设计拉通</strong></td>
-                    <td><strong>零联动</strong>。完全隔离于 UI 设计环节之外。</td>
-                    <td><strong>零联动</strong>。仅提供代码编写，资源切图和布局完全需要开发者手敲。</td>
-                    <td><strong>Stitch 云端深度拉通</strong>。一键上传并应用设计规范，代码层与设计层直连。</td>
-                </tr>
-                <tr>
-                    <td><strong>开发黑盒度</strong></td>
-                    <td>无。</td>
-                    <td>较低，需人肉复制粘贴，效率在处理复杂工程时遭遇瓶颈。</td>
-                    <td><strong>完全白盒、高控制度</strong>。通过独立的 `Spec 审查` 与 `Code Reviewer` 智能体层层验证，清晰透明。</td>
-                </tr>
-            </tbody>
-        </table>
+        
+        <p style="font-size: 1rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 0;">
+            作为其中的佼佼者，<strong>Antigravity</strong> 背靠 <strong>Google</strong> 雄厚的 AI 技术底座，展现了无可比拟的生态优势。它能够极速调用并无缝协同 Google 顶尖的 <strong>Gemini 系列模型</strong>，充分发挥多模态数据分析、超长上下文窗口以及高精度推理能力。依托 Google 生态的强大支撑，Antigravity 不仅为智能体赋予了顶级的逻辑控制和代码重构水平，更在安全合规、基础设施稳定性上打通了 Google 的云端链路，为开发者提供了一个坚如磐石的智能化开发底座。
+        </p>
     </section>
 
-    <!-- Footer -->
+<!-- Footer -->
     <footer>
         <p>© 2026 SpellBee 研发团队 · 由 Antigravity 2.0 与 Stitch 智能编写设计</p>
     </footer>
