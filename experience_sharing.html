@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="SpellBee 微信小游戏开发实践：Antigravity 2.0与Stitch的协同开发经历分享">
-    <title>SpellBee 开发分享：Antigravity + Stitch 的智能实践</title>
+    <meta name="description" content="AI 时代下的人机协同心智转变：基于 Antigravity & Stitch 的微信小游戏技术演进与工具评测">
+    <title>AI 时代人机协同的范式转变 —— SpellBee 开发与多工具评测实录</title>
     <!-- 引入 Outfit 与 Inter 高端现代字体 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,16 +13,17 @@
     <style>
         /* 核心设计系统与色彩体系 (深暗炫酷风格) */
         :root {
-            --bg-color: #080B11;
-            --card-bg: rgba(15, 22, 36, 0.75);
-            --border-color: rgba(229, 169, 59, 0.18);
+            --bg-color: #06090F;
+            --card-bg: rgba(13, 20, 34, 0.8);
+            --border-color: rgba(229, 169, 59, 0.2);
             --primary: #E5A93B; /* 蜜蜂黄 */
             --primary-gradient: linear-gradient(135deg, #F0B90B 0%, #D48C11 100%);
             --secondary: #10B981; /* 极光绿 */
             --secondary-gradient: linear-gradient(135deg, #10B981 0%, #059669 100%);
             --text-main: #F1F5F9;
             --text-muted: #94A3B8;
-            --glass-blur: blur(16px);
+            --code-bg: rgba(240, 185, 11, 0.05);
+            --glass-blur: blur(20px);
         }
 
         * {
@@ -43,10 +44,10 @@
         body::before {
             content: '';
             position: absolute;
-            width: 700px;
-            height: 700px;
+            width: 800px;
+            height: 800px;
             background: radial-gradient(circle, rgba(229, 169, 59, 0.08) 0%, rgba(0,0,0,0) 70%);
-            top: -250px;
+            top: -300px;
             right: -100px;
             z-index: -1;
             pointer-events: none;
@@ -55,11 +56,11 @@
         body::after {
             content: '';
             position: absolute;
-            width: 600px;
-            height: 600px;
+            width: 700px;
+            height: 700px;
             background: radial-gradient(circle, rgba(16, 185, 129, 0.05) 0%, rgba(0,0,0,0) 70%);
-            top: 800px;
-            left: -100px;
+            top: 1000px;
+            left: -150px;
             z-index: -1;
             pointer-events: none;
         }
@@ -73,7 +74,7 @@
         /* Header (Hero Section) */
         header {
             text-align: center;
-            padding: 80px 0 50px 0;
+            padding: 90px 0 60px 0;
             border-bottom: 1px solid var(--border-color);
             margin-bottom: 60px;
             position: relative;
@@ -88,26 +89,27 @@
             border-radius: 30px;
             font-size: 0.85rem;
             font-weight: 600;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
             margin-bottom: 25px;
             text-transform: uppercase;
         }
 
         h1 {
             font-family: 'Outfit', sans-serif;
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 800;
             background: linear-gradient(135deg, #FFFFFF 40%, var(--primary) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 18px;
-            letter-spacing: -1px;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
         }
 
         .subtitle {
             font-size: 1.25rem;
             color: var(--text-muted);
-            max-width: 750px;
+            max-width: 800px;
             margin: 0 auto;
             font-weight: 300;
         }
@@ -138,17 +140,18 @@
             padding: 40px;
             margin-bottom: 50px;
             backdrop-filter: var(--glass-blur);
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.4);
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), border-color 0.3s;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5);
         }
 
-        .card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(229, 169, 59, 0.35);
-            box-shadow: 0 20px 60px rgba(229, 169, 59, 0.08);
+        /* 实践经历板块 */
+        .experience-intro {
+            font-size: 1.05rem;
+            color: var(--text-main);
+            margin-bottom: 35px;
+            border-left: 3px solid var(--primary);
+            padding-left: 15px;
         }
 
-        /* 实践步骤 */
         .experience-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -160,28 +163,27 @@
                 grid-template-columns: 1fr;
             }
             h1 {
-                font-size: 2.5rem;
+                font-size: 2.2rem;
             }
         }
 
         .step-item {
             position: relative;
             padding-left: 20px;
-            border-left: 2px solid rgba(229, 169, 59, 0.15);
+            border-left: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .step-num {
             font-family: 'Outfit', sans-serif;
-            font-size: 2.2rem;
-            font-weight: 800;
+            font-size: 1.8rem;
+            font-weight: 700;
             color: var(--primary);
-            opacity: 0.8;
             margin-bottom: 8px;
             line-height: 1;
         }
 
         .step-title {
-            font-size: 1.3rem;
+            font-size: 1.2rem;
             font-weight: 600;
             color: #FFFFFF;
             margin-bottom: 12px;
@@ -191,6 +193,18 @@
             color: var(--text-muted);
             font-size: 0.95rem;
             text-align: justify;
+        }
+
+        /* 高亮标记 */
+        .highlight-box {
+            background: rgba(229, 169, 59, 0.04);
+            border: 1px solid rgba(229, 169, 59, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-family: Consolas, monospace;
+            font-size: 0.85rem;
+            color: #FBBF24;
         }
 
         /* 对比区域 */
@@ -216,33 +230,12 @@
             overflow: hidden;
         }
 
-        .vs-card::before {
-            content: '';
-            position: absolute;
-            width: 150px;
-            height: 150px;
-            top: -75px;
-            right: -75px;
-            border-radius: 50%;
-            z-index: 0;
-            filter: blur(40px);
-            pointer-events: none;
-        }
-
         .vs-card.ag-style {
             border-color: rgba(229, 169, 59, 0.25);
         }
 
-        .vs-card.ag-style::before {
-            background: rgba(229, 169, 59, 0.15);
-        }
-
         .vs-card.ide-style {
             border-color: rgba(16, 185, 129, 0.25);
-        }
-
-        .vs-card.ide-style::before {
-            background: rgba(16, 185, 129, 0.15);
         }
 
         .vs-header-title {
@@ -275,11 +268,11 @@
             width: 100%;
             border-collapse: collapse;
             margin-top: 30px;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
         }
 
         th, td {
-            padding: 18px 24px;
+            padding: 16px 20px;
             text-align: left;
             border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
@@ -291,8 +284,18 @@
             background: rgba(255, 255, 255, 0.02);
         }
 
+        td {
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        td strong {
+            color: #FFFFFF;
+        }
+
         tr:hover td {
             background: rgba(255, 255, 255, 0.01);
+            color: var(--text-main);
         }
 
         /* 真实截图画廊区 */
@@ -304,12 +307,12 @@
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
             gap: 25px;
         }
 
         .gallery-item {
-            background: rgba(255, 255, 255, 0.01);
+            background: rgba(15, 22, 36, 0.95);
             border: 1px solid rgba(255, 255, 255, 0.05);
             border-radius: 12px;
             overflow: hidden;
@@ -321,18 +324,19 @@
         .gallery-item:hover {
             transform: scale(1.02);
             border-color: var(--primary);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
         }
 
         .image-wrapper {
             width: 100%;
-            height: 200px;
-            background: #0f131a;
+            height: 220px;
+            background: #090d15;
             position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         .image-wrapper img {
@@ -343,28 +347,27 @@
         }
 
         .gallery-item:hover .image-wrapper img {
-            transform: scale(1.08);
+            transform: scale(1.06);
         }
 
         .item-info {
-            padding: 15px 20px;
-            background: rgba(18, 24, 38, 0.9);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 18px 20px;
         }
 
         .item-title {
             font-size: 0.95rem;
             font-weight: 600;
             color: #FFFFFF;
-            margin-bottom: 5px;
+            margin-bottom: 6px;
         }
 
         .item-desc {
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
+            line-height: 1.4;
         }
 
-        /* 视频播放器包装 */
+        /* 视频播放器 */
         .video-container {
             margin-top: 50px;
         }
@@ -414,8 +417,8 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(6, 9, 15, 0.95);
-            backdrop-filter: blur(10px);
+            background-color: rgba(4, 6, 10, 0.96);
+            backdrop-filter: blur(12px);
             align-items: center;
             justify-content: center;
             opacity: 0;
@@ -428,8 +431,8 @@
         }
 
         .lightbox-content {
-            max-width: 85%;
-            max-height: 80%;
+            max-width: 90%;
+            max-height: 85%;
             border-radius: 12px;
             border: 1px solid rgba(255, 255, 255, 0.1);
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
@@ -461,11 +464,12 @@
             bottom: 40px;
             text-align: center;
             color: #FFFFFF;
-            font-size: 1.1rem;
-            font-weight: 500;
-            background: rgba(0,0,0,0.6);
-            padding: 8px 24px;
+            font-size: 1rem;
+            font-weight: 400;
+            background: rgba(0,0,0,0.7);
+            padding: 10px 28px;
             border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
         /* 页脚 */
@@ -484,64 +488,71 @@
 <div class="container">
     <!-- Header -->
     <header>
-        <div class="badge">智能联合实践成果</div>
-        <h1>Antigravity + Stitch 开发实战录</h1>
-        <p class="subtitle">基于 Cocos Creator 3.8.8 的 《SpellBee》 儿童英文听音拼写微信小游戏开发沉淀</p>
+        <div class="badge">AI 时代研发心智革命</div>
+        <h1>AI 时代人机协同的范式转变</h1>
+        <p class="subtitle">基于 Antigravity 与 Stitch 在 Cocos 微信小游戏开发中的深度实践与多工具深度对比</p>
     </header>
 
-    <!-- 实践经历板块 -->
+    <!-- 核心板块一：AI开发体验与乐趣 -->
     <section class="card" id="experience">
-        <h2 class="section-title">Antigravity + Stitch 双剑合璧的实战经历</h2>
+        <h2 class="section-title">AI 开发体验的范式演进：我们爽在哪里？</h2>
+        <div class="experience-intro">
+            以前用 AI 只是帮我们“写代码”（代码补全），现在则是 AI 辅助进行“系统架构与演进”。人机协同最大的乐趣，在于心智层面的解放 —— <strong>开发者从一行行搬砖的“编码者”，转变为定义规范、全局审阅和决策的“架构 Reviewer”。</strong>
+        </div>
+
         <div class="experience-grid">
             <div class="step-item">
                 <div class="step-num">01</div>
-                <div class="step-title">Stitch 设计资产云同步</div>
+                <div class="step-title">极致掌控的“白盒”解题快感</div>
                 <p class="experience-desc">
-                    我们在 **Stitch** 中规划并设计了游戏整体的高档扁平化 UI。通过调用 Stitch 上传及应用设计系统工具，将专为儿童定制的设计资产（例如黄色圆角虚线背景框 `slot_dashed.png`）完美同步生成，并直接作为本地卡槽的渲染 Sprite 节点，大大减轻了编辑器里的美术配置负担。
+                    传统的开发中，调试多文件间的异步竞态往往令人沮丧。而在这次实践中，面对“拼写正确触发单词发音，并在发音延迟期间退回菜单导致的跳关 Bug”这一典型的异步竞态场景，AI 不仅秒懂，还自主设计了<strong>“自增版本 Session ID 隔离”</strong>的防御性控制方案。作为架构师，只需下达架构目标，看着 AI 把方案以干净的代码呈现在面前，这种掌控感极具爽感。
                 </p>
+                <div class="highlight-box">
+                    capturedSessionId === this._spellCheckSessionId // 白盒级别的并发版本锁防御
+                </div>
             </div>
             <div class="step-item">
                 <div class="step-num">02</div>
-                <div class="step-title">Antigravity 搭建底层中枢</div>
+                <div class="step-title">Stitch 把 UI 到代码彻底拉通</div>
                 <p class="experience-desc">
-                    **Antigravity** 操刀逻辑层，在 `assets/scripts/` 下编写了模块化、高健壮性的 TypeScript 组件脚本：包含提供洗牌与扩展混淆字母功能的 `LevelManager`、控制 UI 拼装与 Bounce/Shake 动画的 `UIManager`、保障异步资源防内存泄露的安全 `AudioManager` 以及驱动状态机和竞态防跳关会话隔离的 `GameManager`。
+                    以往最痛苦的是 UI 还原度和静态切图导入。在 Stitch 的体系中，我们通过自然语言直接在云端设计系统上定义圆角和金黄色虚线拼写槽 `slot_dashed.png`。云端资产一键拉取到本地 Cocos 目录，并在逻辑层拉通，告别了繁琐的“胶水工作”，让开发变得极其专注和有趣。
                 </p>
             </div>
             <div class="step-item">
                 <div class="step-num">03</div>
-                <div class="step-title">微信分包瘦身与异常避坑</div>
+                <div class="step-title">底层架构级避坑的高级智商</div>
                 <p class="experience-desc">
-                    为解决 2MB 主包体积超限，我们将 `audio` 和 `images` 作为本地 Bundle。针对微信分包加载时强制 require `index.js` 的错误（即使无脚本），Antigravity 预先注入 `AudioBundlePlaceholder.ts` 等空类占位脚本，强迫 Cocos 编译出代码入口，无痛解决微信端加载报错。
+                    微信主包 2MB 的物理红线逼迫我们做 Bundle 分包，但微信小游戏底层有个硬骨头：加载任意子包时，即使没代码也会强制 `require` 其入口 `index.js`，导致黑屏报错。AI 能瞬间洞悉底层 runtime 的加载机制，主动创建 `AudioBundlePlaceholder.ts` 等空类占位脚本来诱导微信编译器成功编译，这种深思熟虑非常高级。
                 </p>
             </div>
             <div class="step-item">
                 <div class="step-num">04</div>
-                <div class="step-title">智能音频避让与自转星星雨</div>
+                <div class="step-title">充满创意的微操体验</div>
                 <p class="experience-desc">
-                    为了最极致的儿童教学体验，我们增加了声音自动避让（播放真人发音时自动暂停背景音乐，播完再无缝接续播放）。同时，在结算页面通过动态生成的文本 Emoji ⭐ 字符，模拟出随风摇曳、随机大小自转飘落的金色星星雨特效，实现了零美术资源的梦幻场景。
+                    由于需要极具童趣的过关特效，我们讨论是否引入大贴图粒子包。AI 给出了一个天才般的低碳极简方案：直接动态生成带有 `Label` 组件的文本节点，通过 `⭐` `✨` Emoji 字符来实现黄金雨粒子！在下落中伴随着正弦摆动、随机大小和角度自转，并在出屏时完美回收。零美术资源，却实现了极高端的交互视觉。
                 </p>
             </div>
         </div>
     </section>
 
-    <!-- 工具对比板块 -->
+    <!-- 核心板块二：主流 AI 工具深度对决 -->
     <section class="card" id="ag-comparison">
-        <h2 class="section-title">Antigravity 2.0 与 Antigravity IDE 深度解析</h2>
+        <h2 class="section-title">主流 AI 开发工具大对决：Antigravity 强在哪？</h2>
         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px;">
-            在此次小游戏工程设计中，我们灵活搭配并体验了控制台终端型的 Antigravity 2.0 协同开发框架与可视化图形化的 Antigravity IDE。以下为两者的对比差异：
+            在各大团队都在使用 Cursor、Copilot 等工具的今天，我们把本次实践中的 Antigravity 与市面上其他主流 AI 研发工具进行了横向深度对比，为您呈现最真实的硬核评测：
         </p>
 
         <div class="vs-grid">
             <div class="vs-card ag-style">
-                <div class="vs-header-title">Antigravity 2.0</div>
+                <div class="vs-header-title">Antigravity 2.0 / IDE 双态协同</div>
                 <p class="vs-desc">
-                    <strong>大局重构与全能控制台</strong>。作为全局重构大脑，它以高维的 Agent 形式，支配各专业子智能体（如规格审查员、代码质量审查员）分发工作，擅长解决并发竞态、包体优化等跨文件系统层面的深度重构。
+                    <strong>控制度与重构深度的天花板</strong>。结合控制台型的大局重构 Agent 与本地高精度 IDE 差异对比面板。通过调用分工明确的专业子智能体（如规格审查、代码审查、UI同步）协同开发，保持极佳的工程质量和防御性。
                 </p>
             </div>
             <div class="vs-card ide-style">
-                <div class="vs-header-title">Antigravity IDE</div>
+                <div class="vs-header-title">其他 Agent 工具（Cursor/Devin/Copilot）</div>
                 <p class="vs-desc">
-                    <strong>人机协同与可视化微调</strong>。作为图形化交互载体，它为开发者提供了极佳的实时渲染反馈、多视窗代码对比与行级修改一键应用预览，适合局部 Debug 与交互效果的调整。
+                    <strong>偏向单点或过度黑盒</strong>。单点自动补全缺乏上下文感知能力；而全自主 Agent 如 Devin 极易由于编译报错陷入无休止的“瞎猜重试”黑盒黑洞，且缺乏云端 UI 设计资产的闭环链路。
                 </p>
             </div>
         </div>
@@ -549,137 +560,142 @@
         <table>
             <thead>
                 <tr>
-                    <th style="width: 25%;">对比维度</th>
-                    <th style="width: 37.5%;">Antigravity 2.0 (控制台 Agent 流)</th>
-                    <th style="width: 37.5%;">Antigravity IDE (集成开发环境)</th>
+                    <th style="width: 20%;">对比维度</th>
+                    <th style="width: 25%;">第一代补全工具<br>(GitHub Copilot/Tabnine)</th>
+                    <th style="width: 25%;">集成 AI 编辑器<br>(Cursor)</th>
+                    <th style="width: 30%;">多智能体协同框架<br>(Antigravity 2.0)</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>交互界面与体验</strong></td>
-                    <td>纯命令行与脚本流，多任务并发执行，极简高效。</td>
-                    <td>可视化双窗格代码 Diff、直观的代码高亮与目录树预览。</td>
+                    <td><strong>重构范围与上下文</strong></td>
+                    <td><strong>行/段级补全</strong>。不理解文件关系，需要开发自己理清调用链路。</td>
+                    <td><strong>文件/项目级 Chat</strong>。在多文件复杂重构时，容易产生幻觉或丢失关键上下文。</td>
+                    <td><strong>系统级重构</strong>。拥有极强全局语义图，自主规划并创建/删除/修改多文件，确保签名一致。</td>
                 </tr>
                 <tr>
-                    <td><strong>Stitch 资产集成</strong></td>
-                    <td>自动化批量处理，在命令行实现远程同步和本地合并。</td>
-                    <td>所见即所得，通过可视化组件直观对比云端设计系统资产。</td>
+                    <td><strong>错误处理与竞态防护</strong></td>
+                    <td><strong>无防范</strong>。直接生成垃圾代码，增加 Debug 成本。</td>
+                    <td><strong>被动修复</strong>。主要根据控制台报错信息进行被动式的头痛医头。</td>
+                    <td><strong>主动防御性编程</strong>。能在设计初期就通过 `Session ID`、`isValid` 拦截防范竞态和内存泄露。</td>
                 </tr>
                 <tr>
-                    <td><strong>调试与质量管控</strong></td>
-                    <td>能自主撰写测试脚本，进行并发校验和竞态防死锁审查。</td>
-                    <td>深度集成真机与模拟器控制台，精准排查单点运行日志。</td>
+                    <td><strong>UI 与设计拉通</strong></td>
+                    <td><strong>零联动</strong>。完全隔离于 UI 设计环节之外。</td>
+                    <td><strong>零联动</strong>。仅提供代码编写，资源切图和布局完全需要开发者手敲。</td>
+                    <td><strong>Stitch 云端深度拉通</strong>。一键上传并应用设计规范，代码层与设计层直连。</td>
                 </tr>
                 <tr>
-                    <td><strong>适用场景倾向</strong></td>
-                    <td>微信分包重组、音频自动避让中枢编写、防崩溃生命周期防御等。</td>
-                    <td>主场景 Widget 对齐调试、Logo 浮动缓动参数微调、连线报错分析。</td>
+                    <td><strong>开发黑盒度</strong></td>
+                    <td>无。</td>
+                    <td>较低，需人肉复制粘贴，效率在处理复杂工程时遭遇瓶颈。</td>
+                    <td><strong>完全白盒、高控制度</strong>。通过独立的 `Spec 审查` 与 `Code Reviewer` 智能体层层验证，清晰透明。</td>
                 </tr>
             </tbody>
         </table>
     </section>
 
-    <!-- 真实截图大事记画廊 -->
+    <!-- 核心板块三：画廊与视频 -->
     <section class="card" id="gallery-section">
-        <h2 class="section-title">本次开发实战全景截图 (来自《截图.docx》)</h2>
+        <h2 class="section-title">本次开发实战日志全景切片 (源自《截图.docx》)</h2>
         <p class="gallery-title-desc">
             我们已全自动为您将项目根目录《截图.docx》文档内的原始图片提取到了本地 `doc_images/` 目录下。点击任意图片即可展开超清细节：
         </p>
 
         <div class="gallery-grid">
             <!-- 循环排布解压出的图片 -->
-            <div class="gallery-item" onclick="openLightbox('doc_images/image1.png', '图 1: Stitch 上为 SpellBee 规划的设计稿')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image1.png', '图 1: Stitch 整体设计稿。云端设计系统规划的 SpellBee 卡片风格与配色，用于解耦设计资产与代码。')">
                 <div class="image-wrapper"><img src="doc_images/image1.png" alt="image1"></div>
                 <div class="item-info">
-                    <div class="item-title">图 1: Stitch 整体设计稿</div>
-                    <div class="item-desc">云端设计系统规划的 SpellBee 卡片风格与配色</div>
+                    <div class="item-title">图 1: Stitch 设计资产图</div>
+                    <div class="item-desc">云端定义黄色虚线卡槽，将设计规范直接注入代码层</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image2.png', '图 2: Cocos Creator 的场景搭建与层级管理器')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image2.png', '图 2: Cocos Creator 的场景搭建与层级管理器。在层级管理器中新建 Panel 骨架阶段。')">
                 <div class="image-wrapper"><img src="doc_images/image2.png" alt="image2"></div>
                 <div class="item-info">
-                    <div class="item-title">图 2: 场景搭建初期</div>
-                    <div class="item-desc">在 Cocos Creator 层级管理器中新建 Panel 骨架</div>
+                    <div class="item-title">图 2: 初始化场景骨架</div>
+                    <div class="item-desc">划分 MenuPanel、GamePanel 和 ResultPanel 结构</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image3.png', '图 3: GameManager 脚本挂载与组件槽位')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image3.png', '图 3: GameManager 脚本挂载与组件槽位。Global 节点挂载核心脚本，准备进行属性拖拽。')">
                 <div class="image-wrapper"><img src="doc_images/image3.png" alt="image3"></div>
                 <div class="item-info">
-                    <div class="item-title">图 3: 全局 GameManager 挂载</div>
-                    <div class="item-desc">Global 节点挂载核心脚本，准备进行属性拖拽</div>
+                    <div class="item-title">图 3: GameManager 中枢绑定</div>
+                    <div class="item-desc">为 Global 注入 GameManager 脚本与 AudioSource 音源</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image4.png', '图 4: UIManager 组件槽位绑定')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image4.png', '图 4: UIManager 组件槽位绑定。将 Canvas 节点与拼写槽、待选卡片等节点和预制体关联。')">
                 <div class="image-wrapper"><img src="doc_images/image4.png" alt="image4"></div>
                 <div class="item-info">
-                    <div class="item-title">图 4: UIManager 属性连线</div>
-                    <div class="item-desc">将 Canvas 节点与拼写槽、待选卡片等节点和预制体关联</div>
+                    <div class="item-title">图 4: UIManager 组件序列化</div>
+                    <div class="item-desc">Canvas 挂载 UIManager，将各种 UI 节点与预制件绑定</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image5.png', '图 5: optionsContainer 在 GRID 下排布偏左问题')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image5.png', '图 5: optionsContainer 在 GRID 下排布偏左问题。未挂载 Widget 且宽度不足时，待选字母全部竖排且偏左。')">
                 <div class="image-wrapper"><img src="doc_images/image5.png" alt="image5"></div>
                 <div class="item-info">
-                    <div class="item-title">图 5: GRID 布局偏左缺陷</div>
-                    <div class="item-desc">未挂载 Widget 且宽度不足时，待选字母全部竖排且偏左</div>
+                    <div class="item-title">图 5: GRID 布局下的排版缺陷</div>
+                    <div class="item-desc">未挂载对齐组件且宽度不足，字母呈单列竖排偏离屏幕</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image6.png', '图 6: 通过代码动态生成 Row 进行多行水平居中')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image6.png', '图 6: 通过代码动态生成 Row 进行多行水平居中。卡片在屏幕正下方完美水平居中平铺，实现高端排版。')">
                 <div class="image-wrapper"><img src="doc_images/image6.png" alt="image6"></div>
                 <div class="item-info">
-                    <div class="item-title">图 6: 自动行排版修复后</div>
-                    <div class="item-desc">卡片在屏幕正下方完美水平居中平铺，实现高端排版</div>
+                    <div class="item-title">图 6: 自动分行并挂载 Widget</div>
+                    <div class="item-desc">重构为垂直布局并挂载 Widget，在任何手机屏宽下均居中</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image7.png', '图 7: 微信小游戏真机包体超过 2M 报错拦截')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image7.png', '图 7: 微信小游戏真机包体超过 2M 报错拦截。微信首包资源超大报错，微信开发者工具禁止预览。')">
                 <div class="image-wrapper"><img src="doc_images/image7.png" alt="image7"></div>
                 <div class="item-info">
-                    <div class="item-title">图 7: 主包 2MB 超限报错</div>
-                    <div class="item-desc">微信首包资源超大报错，微信开发者工具禁止预览</div>
+                    <div class="item-title">图 7: 突破微信 2M 首包上限报错</div>
+                    <div class="item-desc">音频和图片大资源挤占主包，导致真机编译被拦截</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image8.png', '图 8: 将音频与图片移动到 assets/ 根目录并配置为 Bundle')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image8.png', '图 8: 将音频与图片移动到 assets/ 根目录并配置为 Bundle。在编辑器中将 audio 和 images 设为子包进行体积解耦。')">
                 <div class="image-wrapper"><img src="doc_images/image8.png" alt="image8"></div>
                 <div class="item-info">
-                    <div class="item-title">图 8: 配置资源为 Asset Bundle</div>
-                    <div class="item-desc">在编辑器中将 audio 和 images 设为子包进行体积解耦</div>
+                    <div class="item-title">图 8: 资源剥离与 Asset Bundle 拆分</div>
+                    <div class="item-desc">将大体积资源彻底移出 resources，配置为独立子包</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image9.jpeg', '图 9: 解决微信缺少 index.js 的占位脚本结构')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image9.jpeg', '图 9: 解决微信缺少 index.js 的占位脚本结构。防范 require 报错，添加 AudioBundlePlaceholder 脚本。')">
                 <div class="image-wrapper"><img src="doc_images/image9.jpeg" alt="image9"></div>
                 <div class="item-info">
-                    <div class="item-title">图 9: 分包占位脚本部署</div>
-                    <div class="item-desc">防范 require 报错，添加 AudioBundlePlaceholder 脚本</div>
+                    <div class="item-title">图 9: 解决微信 subpackage 机制缺陷</div>
+                    <div class="item-desc">植入占位脚本以强迫 Cocos 编译生成子包 require 入口</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image10.jpeg', '图 10: GameManager 对比 Antigravity IDE 预览差异界面')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image10.jpeg', '图 10: GameManager 对比 Antigravity IDE 预览差异界面。在图形化 IDE 窗口中进行代码重构细节对比。')">
                 <div class="image-wrapper"><img src="doc_images/image10.jpeg" alt="image10"></div>
                 <div class="item-info">
                     <div class="item-title">图 10: Antigravity IDE 差异预览</div>
-                    <div class="item-desc">在图形化 IDE 窗口中进行代码重构细节对比</div>
+                    <div class="item-desc">精细审查重构后的行级 Diff 变化，完成白盒验收</div>
                 </div>
             </div>
 
-            <div class="gallery-item" onclick="openLightbox('doc_images/image11.jpeg', '图 11: 微信小游戏真机成功加载运行效果')">
+            <div class="gallery-item" onclick="openLightbox('doc_images/image11.jpeg', '图 11: 微信小游戏真机成功加载运行效果。包体通过瘦身，完美在真机上秒开，体验丝滑拼写。')">
                 <div class="image-wrapper"><img src="doc_images/image11.jpeg" alt="image11"></div>
                 <div class="item-info">
-                    <div class="item-title">图 11: 成功通关完美运行</div>
-                    <div class="item-desc">包体通过瘦身，完美在真机上秒开，体验丝滑拼写</div>
+                    <div class="item-title">图 11: 真机完美交付运行</div>
+                    <div class="item-desc">背景音乐自动避让与 Emoji 黄金雨通关特效完美融合</div>
                 </div>
             </div>
         </div>
 
         <!-- 游戏试玩视频录制区 -->
         <div class="video-container">
-            <h2 class="section-title">SpellBee 游戏真机/模拟器试玩录制</h2>
+            <h2 class="section-title">SpellBee 微信小游戏试玩与交互演示录制</h2>
             <div class="video-wrapper">
                 <video controls preload="metadata" poster="doc_images/image11.jpeg">
                     <source src="doc_images/game_gameplay.mp4" type="video/mp4">
@@ -694,9 +710,9 @@
                             fallback.className = 'video-fallback';
                             fallback.innerHTML = `
                                 <div style="font-size: 3.5rem; margin-bottom: 15px;">🎮</div>
-                                <div style="font-size: 1.3rem; font-weight:600; color:#fff; margin-bottom: 8px;">试玩视频待添加</div>
+                                <div style="font-size: 1.3rem; font-weight:600; color:#fff; margin-bottom: 8px;">试玩录屏待添加</div>
                                 <div style="font-size:0.9rem; max-width: 480px; color: var(--text-muted);">
-                                    请录制一段您的 SpellBee 小游戏试玩视频，将其重命名为 <strong>game_gameplay.mp4</strong> 放入根目录的 <strong>doc_images</strong> 文件夹中，即可在此直接播放！
+                                    请录制一段您的 SpellBee 小游戏真机/模拟器试玩视频，将其重命名为 <strong>game_gameplay.mp4</strong> 放入根目录的 <strong>doc_images</strong> 文件夹中，即可在此直接播放！
                                 </div>
                             `;
                             video.parentNode.appendChild(fallback);
@@ -709,7 +725,7 @@
 
     <!-- Footer -->
     <footer>
-        <p>© 2026 SpellBee 开发团队 · 由 Antigravity 2.0 与 Stitch 智能编写设计</p>
+        <p>© 2026 SpellBee 研发团队 · 由 Antigravity 2.0 与 Stitch 智能编写设计</p>
     </footer>
 </div>
 
