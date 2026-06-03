@@ -550,7 +550,77 @@
         </div>
     </section>
 
-    <!-- 第二大块：AI开发体验与乐趣 -->
+    <!-- 第二大块：核心工具链与开发环境介绍 -->
+    <section class="card" id="toolchain">
+        <h2 class="section-title">核心工具链与开发环境介绍</h2>
+        <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px;">
+            在本次实战中，我们构建了一套基于 AI Agent 驱动的高效游戏开发工作流。以下是核心工具及环境介绍：
+        </p>
+
+        <!-- 工具简单介绍（配图） -->
+        <div class="results-preview" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 40px; gap: 20px;">
+            <div class="preview-img-box" style="height: 180px;" onclick="openLightbox('doc_images/ag2.png', 'Antigravity 2.0: 全能重构 Agent 控制台')">
+                <img src="doc_images/ag2.png" alt="Antigravity 2.0">
+                <div class="preview-label">Antigravity 2.0</div>
+            </div>
+            <div class="preview-img-box" style="height: 180px;" onclick="openLightbox('doc_images/ag_ide.png', 'Antigravity IDE: 可视化人机协同编辑环境')">
+                <img src="doc_images/ag_ide.png" alt="Antigravity IDE">
+                <div class="preview-label">Antigravity IDE</div>
+            </div>
+            <div class="preview-img-box" style="height: 180px;" onclick="openLightbox('doc_images/stitch_show.png', 'Stitch: 云端 UI 设计协同系统')">
+                <img src="doc_images/stitch_show.png" alt="Stitch">
+                <div class="preview-label">Stitch 设计系统</div>
+            </div>
+            <div class="preview-img-box" style="height: 180px;" onclick="openLightbox('doc_images/cocos_show.png', 'Cocos Creator: 高性能游戏开发引擎')">
+                <img src="doc_images/cocos_show.png" alt="Cocos Creator">
+                <div class="preview-label">Cocos Creator</div>
+            </div>
+        </div>
+
+        <div class="experience-grid" style="margin-bottom: 40px;">
+            <div class="step-item">
+                <div class="step-title">Antigravity 2.0 & IDE 双态协同</div>
+                <p class="experience-desc">
+                    <strong>Antigravity 2.0</strong> 专注于全局逻辑层控制，通过子智能体架构攻克竞态和分包等底层红线；而 <strong>Antigravity IDE</strong> 则提供极其沉浸的多视窗代码 Diff、实时日志调试和单点编辑，实现高精度人机结对。
+                </p>
+            </div>
+            <div class="step-item">
+                <div class="step-title">Stitch UI 与 Cocos Creator 引擎</div>
+                <p class="experience-desc">
+                    <strong>Stitch</strong> 从自然语言无缝翻译为云端设计稿并直接同步成本地工程预制件；而 <strong>Cocos Creator</strong> 则是<em>一款业内领先、支持 2D/3D 游戏开发的高性能双端（Native 与小游戏）跨平台互动内容创作引擎</em>，作为我们游戏运行的坚实承载底座。
+                </p>
+            </div>
+        </div>
+
+        <!-- 免费及模型介绍 -->
+        <div class="vs-card ag-style" style="margin-bottom: 40px;">
+            <div class="vs-header-title">💡 免费 Beta 体验与大模型生态</div>
+            <p class="vs-desc" style="margin-bottom: 0;">
+                当前 <strong>Antigravity</strong> 和 <strong>Stitch</strong> 均处于 <strong>完全免费的 Beta 阶段</strong>。在模型支持上，它们支持并能灵活调用市面上所有顶级的大语言模型，如 <strong>Claude 3.5 Sonnet</strong>（重构和逻辑分析强悍）、<strong>GPT-4o</strong>、<strong>Gemini 1.5 Pro</strong> 等。开发者可根据项目上下文规模和代码复杂度自由切换模型，充分享受大模型驱动开发的流畅乐趣。
+            </p>
+        </div>
+
+        <!-- 中转站、cc-switch、claude 的 3 张截图展示 -->
+        <h3 style="font-family: 'Outfit', sans-serif; font-size: 1.2rem; color: #FFFFFF; margin-bottom: 20px;">
+            工具后台与核心面板实录
+        </h3>
+        <div class="results-preview" style="grid-template-columns: repeat(3, 1fr); gap: 25px;">
+            <div class="preview-img-box" style="height: 180px;" onclick="openLightbox('doc_images/transit.png', '中转站: 汇聚 Token 分发与中枢中转控制台')">
+                <img src="doc_images/transit.png" alt="中转站">
+                <div class="preview-label">中转站控制台</div>
+            </div>
+            <div class="preview-img-box" style="height: 180px;" onclick="openLightbox('doc_images/cc_switch.png', 'CC-Switch: 微信小游戏环境与构建切换器')">
+                <img src="doc_images/cc_switch.png" alt="CC-Switch">
+                <div class="preview-label">CC-Switch 切换器</div>
+            </div>
+            <div class="preview-img-box" style="height: 180px;" onclick="openLightbox('doc_images/claude_agent.png', 'Claude Agent: 调度 Claude 模型进行代码白盒逻辑重构与审查')">
+                <img src="doc_images/claude_agent.png" alt="Claude Agent">
+                <div class="preview-label">Claude Agent 运行状态</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三大块：AI开发体验与乐趣 -->
     <section class="card" id="experience">
         <h2 class="section-title">AI 开发体验的范式演进：我们爽在哪里？</h2>
         <p style="font-size: 1.05rem; color: var(--text-main); margin-bottom: 25px; border-left: 3px solid var(--primary); padding-left: 15px;">
@@ -589,7 +659,7 @@
         </div>
     </section>
 
-    <!-- 第三大块：主流 AI 工具深度对决 -->
+    <!-- 第四大块：主流 AI 工具深度对决 -->
     <section class="card" id="ag-comparison">
         <h2 class="section-title">主流 AI 开发工具大对决：Antigravity 强在哪？</h2>
         <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 30px;">
