@@ -42,6 +42,7 @@ export class UIManager extends Component {
 
     private _activeSlots: SpellSlot[] = [];
     private _activeCards: LetterCard[] = [];
+    private _isVictoryActive: boolean = false;
 
     start() {
         if (this.logoNode) {
@@ -64,6 +65,7 @@ export class UIManager extends Component {
         this.menuPanel.active = show;
         this.gamePanel.active = !show;
         this.resultPanel.active = false;
+        this.stopStarShower();
     }
 
     public updateLevelUI(current: number, total: number, data: LevelData, shuffledLetters: string[], 
@@ -179,5 +181,65 @@ export class UIManager extends Component {
 
     public showVictoryOverlay() {
         this.resultPanel.active = true;
+        this.startStarShower();
+    }
+
+    private startStarShower() {
+        this._isVictoryActive = true;
+        this.schedule(this.spawnStar, 0.25);
+    }
+
+    private stopStarShower() {
+        this._isVictoryActive = false;
+        this.unschedule(this.spawnStar);
+        
+        const children = this.resultPanel.children;
+        for (let i = children.length - 1; i >= 0; i--) {
+            if (children[i].name === 'FallingStar') {
+                children[i].destroy();
+            }
+        }
+    }
+
+    private spawnStar() {
+        if (!this._isVictoryActive || !this.isValid) return;
+
+        const starNode = new Node('FallingStar');
+        this.resultPanel.addChild(starNode);
+
+        const uiTrans = starNode.addComponent(UITransform);
+        uiTrans.setContentSize(50, 50);
+
+        const label = starNode.addComponent(Label);
+        const starTypes = ['⭐', '✨', '🌟'];
+        label.string = starTypes[Math.floor(Math.random() * starTypes.length)];
+        label.fontSize = Math.random() * 18 + 18;
+
+        const panelTrans = this.resultPanel.getComponent(UITransform);
+        const width = panelTrans ? panelTrans.width : 720;
+        const height = panelTrans ? panelTrans.height : 1280;
+
+        const startX = (Math.random() - 0.5) * width;
+        const startY = height / 2 + 50; 
+        starNode.setPosition(new Vec3(startX, startY, 0));
+        starNode.setRotationFromEuler(0, 0, Math.random() * 360);
+
+        const endX = startX + (Math.random() - 0.5) * 100;
+        const endY = -height / 2 - 50;
+        const duration = Math.random() * 1.5 + 2.0;
+        const targetRotation = Math.random() * 720 - 360;
+
+        const scaleVal = Math.random() * 0.4 + 0.8;
+        starNode.setScale(new Vec3(scaleVal, scaleVal, 1));
+
+        tween(starNode)
+            .parallel(
+                tween(starNode).to(duration, { position: new Vec3(endX, endY, 0) }, { easing: 'sineIn' }),
+                tween(starNode).by(duration, { angle: targetRotation })
+            )
+            .call(() => {
+                starNode.destroy();
+            })
+            .start();
     }
 }
