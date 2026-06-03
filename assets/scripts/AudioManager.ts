@@ -1,4 +1,4 @@
-import { resources, AudioClip, AudioSource } from 'cc';
+import { assetManager, AssetManager, AudioClip, AudioSource } from 'cc';
 
 export class AudioManager {
     private static _instance: AudioManager | null = null;
@@ -16,12 +16,46 @@ export class AudioManager {
         this._audioSource = audioSource;
     }
 
-    public playBGM(clipPath: string) {
-        resources.load(clipPath, AudioClip, (err, clip) => {
-            if (err) {
-                console.error('BGM load failed:', err);
+    private getAudioBundle(callback: (bundle: AssetManager.Bundle | null) => void) {
+        const bundle = assetManager.getBundle('audio');
+        if (bundle) {
+            callback(bundle);
+        } else {
+            assetManager.loadBundle('audio', (err, loadedBundle) => {
+                if (err) {
+                    console.error('Failed to load asset bundle "audio":', err);
+                    callback(null);
+                    return;
+                }
+                callback(loadedBundle);
+            });
+        }
+    }
+
+    private loadClip(clipPath: string, callback: (clip: AudioClip) => void, errCallback?: () => void) {
+        let relativePath = clipPath;
+        if (relativePath.startsWith('audio/')) {
+            relativePath = relativePath.substring(6); // 裁剪掉 'audio/' 前缀 (6个字符)
+        }
+
+        this.getAudioBundle((bundle) => {
+            if (!bundle) {
+                if (errCallback) errCallback();
                 return;
             }
+            bundle.load(relativePath, AudioClip, (err, clip) => {
+                if (err) {
+                    console.error(`Failed to load audio clip: ${relativePath} in bundle "audio"`, err);
+                    if (errCallback) errCallback();
+                    return;
+                }
+                callback(clip);
+            });
+        });
+    }
+
+    public playBGM(clipPath: string) {
+        this.loadClip(clipPath, (clip) => {
             this._bgmClip = clip;
             if (this._audioSource && this._audioSource.isValid) {
                 this._audioSource.clip = clip;
@@ -32,11 +66,7 @@ export class AudioManager {
     }
 
     public playSFX(clipPath: string) {
-        resources.load(clipPath, AudioClip, (err, clip) => {
-            if (err) {
-                console.error('SFX load failed:', err);
-                return;
-            }
+        this.loadClip(clipPath, (clip) => {
             if (this._audioSource && this._audioSource.isValid) {
                 this._audioSource.playOneShot(clip, 1.0);
             }
@@ -44,12 +74,7 @@ export class AudioManager {
     }
 
     public playWordAudio(clipPath: string, callback?: () => void) {
-        resources.load(clipPath, AudioClip, (err, clip) => {
-            if (err) {
-                console.error('Word audio load failed:', err);
-                if (callback) callback();
-                return;
-            }
+        this.loadClip(clipPath, (clip) => {
             if (this._audioSource && this._audioSource.isValid) {
                 this._audioSource.playOneShot(clip, 1.2);
                 if (callback) {
@@ -62,6 +87,8 @@ export class AudioManager {
             } else if (callback) {
                 callback();
             }
+        }, () => {
+            if (callback) callback();
         });
     }
 }
