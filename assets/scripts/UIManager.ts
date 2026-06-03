@@ -40,8 +40,28 @@ export class UIManager extends Component {
     @property(Label)
     private scoreLabel: Label = null!;
 
+    @property(Node)
+    private logoNode: Node = null!;
+
     private _activeSlots: SpellSlot[] = [];
     private _activeCards: LetterCard[] = [];
+
+    start() {
+        if (this.logoNode) {
+            this.playLogoFloatingAnimation();
+        }
+    }
+
+    private playLogoFloatingAnimation() {
+        const originalPos = this.logoNode.getPosition();
+        // 向上平滑漂浮 15 像素，时间 1.8 秒，然后飘回，无限循环
+        tween(this.logoNode)
+            .to(1.8, { position: new Vec3(originalPos.x, originalPos.y + 15, originalPos.z) }, { easing: 'sineInOut' })
+            .to(1.8, { position: new Vec3(originalPos.x, originalPos.y, originalPos.z) }, { easing: 'sineInOut' })
+            .union()
+            .repeatForever()
+            .start();
+    }
 
     public showMenu(show: boolean) {
         this.menuPanel.active = show;

@@ -177,7 +177,8 @@
      - `Game Panel` ➡️ 拖入 `GamePanel`
      - `Result Panel` ➡️ 拖入 `ResultPanel`
      - `Score Label` ➡️ 拖入 `scoreLabel`
-   - 接着，从左下角的 **资源管理器（Assets Panel）的 `prefabs/` 目录中**，拖入预制体模板：
+     - `Logo Node` ➡️ 拖入 `MenuPanel` 下创建的 `BeeLogo` 节点
+    - 接着，从左下角的 **资源管理器（Assets Panel）的 `prefabs/` 目录中**，拖入预制体模板：
      - `Spell Slot Prefab` ➡️ 拖入 `SpellSlot.prefab`
      - `Letter Card Prefab` ➡️ 拖入 `LetterCard.prefab`
 4. **绑定 GameManager**：
