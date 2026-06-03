@@ -207,7 +207,11 @@ Cocos Creator 的 Button 事件绑定方式完全一致：
    - 点击 `GamePanel/BtnHint` 节点。
    - 在 Button 组件的 Click Events 设为 `1`。
    - 将 **Global** 节点拖入，选择 `GameManager -> triggerHint`。
-4. **绑定结算页面的“重新挑战”按钮**：
+4. **绑定玩法页面的“发音喇叭”按钮**：
+   - 点击 `GamePanel` 中的发音喇叭按钮（如 `BtnAudio` 或 `喇叭按钮`）节点。
+   - 在 Button 组件的 Click Events 设为 `1`。
+   - 将 **Global** 节点拖入，选择 `GameManager -> playCurrentWordAudio`。
+5. **绑定结算页面的“重新挑战”按钮**：
    - 点击 `ResultPanel/重新挑战按钮` 节点。
    - 在 Button 组件的 Click Events 设为 `1`。
    - 将 **Global** 节点拖入，选择 `GameManager -> showMainMenu`。

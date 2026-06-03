@@ -177,6 +177,12 @@ export class GameManager extends Component {
         }
     }
 
+    public playCurrentWordAudio() {
+        if (this._gameState !== GameState.PLAYING || !this._currentLevelData) return;
+        // 播放当前关卡单词的真人发音，只播放声音，不触发任何状态回调
+        AudioManager.instance.playWordAudio(this._currentLevelData.audio);
+    }
+
     private clearNextLevelTimeout() {
         if (this._nextLevelTimeoutId !== null) {
             clearTimeout(this._nextLevelTimeoutId);
